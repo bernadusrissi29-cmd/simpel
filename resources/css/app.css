@@ -1,0 +1,17 @@
+@import "/node_modules/@fortawesome/fontawesome-free/css/all.min.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.ts-controll .item {
+    color: white;
+}
+/* Custom animation untuk smooth transition */
+.menu-transition {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Hover effect untuk menu items */
+.menu-item:hover {
+    transform: translateY(-2px);
+}
