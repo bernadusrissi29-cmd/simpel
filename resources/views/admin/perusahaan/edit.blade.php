@@ -70,27 +70,32 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="md:col-span-2">
                             <label class="block text-sm font-medium text-gray-700 mb-2">Nama Perusahaan *</label>
+                            <input type="hidden" name="id_perusahaan" value="{{ $perusahaan->id }}">
                             <input type="text" id="nama_perusahaan" name="nama_perusahaan" required
+                                value="{{ $perusahaan->nama_perusahaan }}"
                                 class="w-full px-4 py-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-sm font-medium text-gray-700 mb-2">Alamat Usaha *</label>
                             <textarea id="alamat_usaha" name="alamat_usaha" required rows="3"
-                                class="w-full px-4 py-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                                class="w-full px-4 py-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">{{ $perusahaan->alamat_usaha }}</textarea>
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">NIB *</label>
                             <input type="text" id="nib" name="nib" required
+                                value="{{ $perusahaan->nib }}"
                                 class="w-full px-4 py-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">No Telepon</label>
                             <input type="text" id="no_telp" name="no_telp"
+                                value="{{ $perusahaan->no_telp }}"
                                 class="w-full px-4 py-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-sm font-medium text-gray-700 mb-2">Tanggal Terbit OSS *</label>
                             <input type="date" id="tanggal_terbit_oss" name="tanggal_terbit_oss" required
+                                value="{{ date('Y-m-d', strtotime($perusahaan->tanggal_terbit_oss)) }}"
                                 class="w-full px-4 py-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         </div>
                     </div>
@@ -106,12 +111,60 @@
                 <div id="step2" class="p-8 hidden">
                     <div class="flex items-center justify-between mb-6">
                         <h2 class="text-xl font-semibold text-gray-900">Data KBLI</h2>
-                        <button type="button" id="addKbli"
-                            class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
-                            <i class="fas fa-plus"></i> Tambah KBLI
-                        </button>
                     </div>
-                    <div id="kbliContainer"></div>
+
+                    <div id="kbliContainer">
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Pilih KBLI *</label>
+
+                            <!-- Dropdown Checkbox -->
+                            <div class="relative">
+                                <button type="button" id="kbliDropdownButton"
+                                    class="w-full px-4 py-3 text-left bg-white border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                    Pilih KBLI (Klik untuk memilih)
+                                </button>
+
+                                <!-- Dropdown Content -->
+                                <div id="kbliDropdown"
+                                    class="hidden absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg">
+                                    <input type="text" id="kbliSearch" placeholder="Cari KBLI..."
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-md mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <div class="p-2 max-h-60 overflow-scroll">
+                                        <div id="kbliOptions" class="space-y-1">
+                                            @foreach($kbliOptions as $kbli)
+                                                <label
+                                                    class="flex items-center px-3 py-2 hover:bg-gray-100 rounded cursor-pointer">
+                                                    <input type="checkbox" name="kbli_ids[]" value="{{ $kbli->id }}"
+                                                        {{ in_array($kbli->id, $selectedKbliIds) ? 'checked' : '' }}
+                                                        class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                                    <span class="ml-2 text-gray-700">
+                                                        <span class="font-semibold">{{ $kbli->kode_kbli }}</span> -
+                                                        {{ $kbli->judul_kbli }}
+                                                    </span>
+                                                </label>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Selected KBLI -->
+                            <div id="selectedKbli" class="mt-3 space-y-2">
+                                @foreach($selectedKbliOptions as $kbli)
+                                    <div class="bg-blue-50 border border-blue-200 rounded px-3 py-2 text-sm flex justify-between items-center">
+                                        <span>
+                                            <span class="font-semibold">{{ $kbli->kode_kbli }}</span> - {{ $kbli->judul_kbli }}
+                                        </span>
+                                        <button type="button" class="text-red-500 hover:text-red-700"
+                                            data-id="{{ $kbli->id }}">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="flex justify-between mt-8">
                         <button type="button" id="prevStep2"
                             class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg flex items-center gap-2">
@@ -144,30 +197,96 @@
 
     <script>
         let currentStep = 1;
-        let kbliCount = 0;
-        let editingId = null;
-
-        // Get ID from URL
-        const urlParams = new URLSearchParams(window.location.search);
-        editingId = urlParams.get('id') || window.location.pathname.split('/').pop();
-
-        document.addEventListener('DOMContentLoaded', function () {
-            if (editingId) {
-                loadDataForEdit(editingId);
-            }
-        });
+        let editingId = "{{ $perusahaan->id }}";
 
         // Step navigation
         document.getElementById('nextStep1').addEventListener('click', () => {
             if (validateStep1()) goToStep(2);
         });
         document.getElementById('prevStep2').addEventListener('click', () => goToStep(1));
-        document.getElementById('addKbli').addEventListener('click', () => addKbliInput());
         document.getElementById('wizardForm').addEventListener('submit', function (e) {
             e.preventDefault();
             if (validateStep2()) submitForm();
         });
 
+        // KBLI Dropdown Functionality
+        const kbliDropdownButton = document.getElementById('kbliDropdownButton');
+        const kbliDropdown = document.getElementById('kbliDropdown');
+        const kbliSearch = document.getElementById('kbliSearch');
+        const kbliOptions = document.getElementById('kbliOptions');
+        const selectedKbli = document.getElementById('selectedKbli');
+
+        // Toggle dropdown
+        kbliDropdownButton.addEventListener('click', function () {
+            kbliDropdown.classList.toggle('hidden');
+            if (!kbliDropdown.classList.contains('hidden')) {
+                kbliSearch.focus();
+            }
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function (event) {
+            if (!kbliDropdownButton.contains(event.target) && !kbliDropdown.contains(event.target)) {
+                kbliDropdown.classList.add('hidden');
+            }
+        });
+
+        // Search functionality
+        kbliSearch.addEventListener('input', function () {
+            const searchTerm = this.value.toLowerCase();
+            const labels = kbliOptions.querySelectorAll('label');
+
+            labels.forEach(label => {
+                const text = label.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    label.classList.remove('hidden');
+                } else {
+                    label.classList.add('hidden');
+                }
+            });
+        });
+
+        // Update selected KBLI display
+        document.querySelectorAll('input[name="kbli_ids[]"]').forEach(checkbox => {
+            checkbox.addEventListener('change', updateSelectedKbli);
+        });
+
+function updateSelectedKbli() {
+    const selected = [];
+    document.querySelectorAll('input[name="kbli_ids[]"]:checked').forEach(checkbox => {
+        const parentLabel = checkbox.closest('label');
+        selected.push({
+            id: checkbox.value,
+            text: parentLabel.textContent.trim()
+        });
+    });
+
+    if (selected.length > 0) {
+        selectedKbli.innerHTML = selected.map(item => `
+            <div class="bg-blue-50 border border-blue-200 rounded px-3 py-2 text-sm flex justify-between items-center">
+                <span>${item.text}</span>
+                <button type="button" class="remove-kbli text-red-500 hover:text-red-700 p-1"
+                    data-id="${item.id}">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        `).join('');
+
+        // Add event listeners for remove buttons
+        document.querySelectorAll('.remove-kbli').forEach(button => {
+            button.addEventListener('click', function() {
+                const kbliId = this.getAttribute('data-id');
+                const checkbox = document.querySelector(`input[name="kbli_ids[]"][value="${kbliId}"]`);
+                if (checkbox) {
+                    checkbox.checked = false;
+                    updateSelectedKbli();
+                }
+            });
+        });
+    } else {
+        selectedKbli.innerHTML = '<p class="text-gray-500 text-sm">Belum ada KBLI yang dipilih</p>';
+    }
+}
         function goToStep(step) {
             document.getElementById('step1').classList.toggle('hidden', step !== 1);
             document.getElementById('step2').classList.toggle('hidden', step !== 2);
@@ -210,124 +329,68 @@
         }
 
         function validateStep2() {
-            const inputs = document.querySelectorAll('.kbli-input');
-            if (inputs.length === 0) {
-                showNotification('Minimal harus ada satu KBLI', 'error');
+            const checkedKbli = document.querySelectorAll('input[name="kbli_ids[]"]:checked').length;
+            if (checkedKbli === 0) {
+                showNotification('Mohon pilih minimal satu KBLI', 'error');
+                kbliDropdownButton.classList.add('border-red-500');
                 return false;
             }
-            let isValid = true;
-            inputs.forEach(input => {
-                if (!input.value.trim()) {
-                    input.classList.add('border-red-500');
-                    isValid = false;
-                } else {
-                    input.classList.remove('border-red-500');
-                }
-            });
-            if (!isValid) showNotification('Mohon lengkapi semua field KBLI', 'error');
-            return isValid;
+            kbliDropdownButton.classList.remove('border-red-500');
+            return true;
         }
 
-        function addKbliInput(value = '') {
-            kbliCount++;
-            const container = document.getElementById('kbliContainer');
-            const div = document.createElement('div');
-            div.className = 'kbli-item bg-gray-50 p-4 rounded-lg mb-4';
-            div.innerHTML = `
-                <div class="flex items-start gap-4">
-                    <div class="flex-1">
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Judul KBLI ${kbliCount}</label>
-                        <textarea class="kbli-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                                rows="2" placeholder="Masukkan judul KBLI...">${value}</textarea>
-                    </div>
-                    <button type="button" class="remove-kbli mt-8 text-red-500 hover:text-red-700 p-2">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </div>
-            `;
-            container.appendChild(div);
-            div.querySelector('.remove-kbli').addEventListener('click', function () {
-                if (container.children.length > 1) {
-                    div.remove();
-                    updateKbliLabels();
-                } else {
-                    showNotification('Minimal harus ada satu KBLI', 'error');
-                }
-            });
+async function submitForm() {
+    document.getElementById('loadingOverlay').classList.remove('hidden');
+    try {
+        // Get all selected KBLI IDs
+        const kbliIds = Array.from(document.querySelectorAll('input[name="kbli_ids[]"]:checked'))
+            .map(checkbox => checkbox.value);
+
+        // Pastikan ada minimal satu KBLI terpilih
+        if (kbliIds.length === 0) {
+            throw new Error('Mohon pilih minimal satu KBLI');
         }
 
-        function updateKbliLabels() {
-            document.querySelectorAll('.kbli-item').forEach((item, index) => {
-                item.querySelector('label').textContent = `Judul KBLI ${index + 1}`;
-            });
-            kbliCount = document.querySelectorAll('.kbli-item').length;
+        const formData = {
+            nama_perusahaan: document.getElementById('nama_perusahaan').value.trim(),
+            alamat_usaha: document.getElementById('alamat_usaha').value.trim(),
+            nib: document.getElementById('nib').value.trim(),
+            no_telp: document.getElementById('no_telp').value.trim(),
+            tanggal_terbit_oss: document.getElementById('tanggal_terbit_oss').value,
+            kbli_ids: kbliIds,
+            _method: 'PUT'
+        };
+
+        const response = await fetch(`/admin/perusahaan/${editingId}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Terjadi kesalahan saat menyimpan data');
         }
 
-        async function loadDataForEdit(id) {
-            try {
-                const response = await fetch(`/admin/perusahaan/${id}`);
-                const data = await response.json();
+        showNotification(data.message || 'Data berhasil diperbarui!', 'success');
 
-                document.getElementById('nama_perusahaan').value = data.nama_perusahaan;
-                document.getElementById('alamat_usaha').value = data.alamat_usaha;
-                document.getElementById('nib').value = data.nib;
-                document.getElementById('no_telp').value = data.no_telp || '';
-                document.getElementById('tanggal_terbit_oss').value = new Date(data.tanggal_terbit_oss).toISOString().split('T')[0];
+        // Redirect after 2 seconds
+        setTimeout(() => {
+            window.location.href = data.redirect || '/admin/perusahaan';
+        }, 2000);
 
-                document.getElementById('kbliContainer').innerHTML = '';
-                kbliCount = 0;
-
-                if (data.kbli && data.kbli.length > 0) {
-                    data.kbli.forEach(kbli => addKbliInput(kbli.judul_kbli));
-                } else {
-                    addKbliInput();
-                }
-            } catch (error) {
-                console.error('Error:', error);
-                showNotification('Error memuat data', 'error');
-            }
-        }
-
-        async function submitForm() {
-            document.getElementById('loadingOverlay').classList.remove('hidden');
-            try {
-                const formData = new FormData();
-                formData.append('nama_perusahaan', document.getElementById('nama_perusahaan').value);
-                formData.append('alamat_usaha', document.getElementById('alamat_usaha').value);
-                formData.append('nib', document.getElementById('nib').value);
-                formData.append('no_telp', document.getElementById('no_telp').value);
-                formData.append('tanggal_terbit_oss', document.getElementById('tanggal_terbit_oss').value);
-                formData.append('_method', 'PUT');
-
-                const kbliData = [];
-                document.querySelectorAll('.kbli-input').forEach(input => {
-                    if (input.value.trim()) kbliData.push(input.value.trim());
-                });
-                formData.append('kbli_data', JSON.stringify(kbliData));
-
-                const response = await fetch(`/admin/perusahaan/${editingId}`, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                    }
-                });
-
-                const result = await response.json();
-                if (response.ok) {
-                    showNotification('Data berhasil diperbarui!', 'success');
-                    setTimeout(() => window.location.href = '/admin/perusahaan', 2000);
-                } else {
-                    throw new Error(result.message || 'Terjadi kesalahan');
-                }
-            } catch (error) {
-                console.error('Error:', error);
-                showNotification(error.message || 'Terjadi kesalahan saat memperbarui data', 'error');
-            } finally {
-                document.getElementById('loadingOverlay').classList.add('hidden');
-            }
-        }
-
+    } catch (error) {
+        console.error('Error:', error);
+        showNotification(error.message || 'Terjadi kesalahan saat memperbarui data', 'error');
+    } finally {
+        document.getElementById('loadingOverlay').classList.add('hidden');
+    }
+}
         function showNotification(message, type = 'success') {
             const notification = document.getElementById('notification');
             const messageElement = document.getElementById('notificationMessage');
@@ -347,7 +410,11 @@
             notification.classList.remove('hidden');
             setTimeout(() => notification.classList.add('hidden'), 5000);
         }
+
+        // Initialize selected KBLIs
+        document.addEventListener('DOMContentLoaded', function() {
+            updateSelectedKbli();
+        });
     </script>
 </body>
-
 </html>

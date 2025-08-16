@@ -28,29 +28,7 @@
         @include('partials.header')
         {{-- statistic card --}}
         <div class="bg-white rounded-lg shadow-sm w-full p-6 mb-6">
-            <div class="grid grid-cols-4 gap-4 w-full">
-                <div class="rounded-lg basis-1/4 bg-white p-4 shadow">
-                    <h3 class="text-sm font-medium text-gray-500">Total Perusahaan</h3>
-                    <p class="text-2xl font-bold text-blue-600">{{ number_format($totalPerusahaan) }}</p>
-                </div>
-                <div class="rounded-lg basis-1/4 bg-white p-4 shadow">
-                    <h3 class="text-sm font-medium text-gray-500">Perusahaan Tahun Ini</h3>
-                    <p class="text-2xl font-bold text-indigo-600">{{ $perusahaanTahunIni }}</p>
-                </div>
-                <div class="rounded-lg basis-1/4 bg-white p-4 shadow">
-                    <h3 class="text-sm font-medium text-gray-500">KBLI Terdaftar</h3>
-                    <p class="text-2xl font-bold text-green-600">
-                        {{ number_format($kbliTerdaftar) }}
-                    </p>
-                </div>
-                <div class="rounded-lg basis-1/4 bg-white p-4 shadow">
-                    <h3 class="text-sm font-medium text-gray-500">KBLI Terdaftar Tahun Ini</h3>
-                    <p class="text-2xl font-bold text-green-600">
-                        {{ number_format($kbliTahunIni) }}
-                    </p>
-                </div>
-            </div>
-
+            <x-statistics-card :data="$stats" />
         </div>
 
         <!-- Controls Panel -->
@@ -67,26 +45,37 @@
 
                 <!-- Filter -->
                 <div class="flex gap-2">
-                    <div class="relative inline-block text-left" id="yearFilterWrapper">
-                        <button type="button" id="yearFilterBtn"
-                            class="inline-flex justify-center w-full rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
-                            aria-expanded="true" aria-haspopup="true">
-                            Filter Tahun
+                    <div class="relative inline-block text-left" id="filterWrapper">
+                        <button type="button" id="filterBtn" class="inline-flex justify-center w-full rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white
+               text-sm font-medium text-gray-700 hover:bg-gray-50" aria-expanded="false" aria-haspopup="true">
+                            Filter
                             <svg class="-mr-1 ml-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
                                 fill="currentColor">
-                                <path fill-rule="evenodd"
-                                    d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.08 1.04l-4.25 4.25a.75.75 0 01-1.08 0L5.23 8.27a.75.75 0 01.02-1.06z"
-                                    clip-rule="evenodd" />
+                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.08 1.04l-4.25
+                   4.25a.75.75 0 01-1.08 0L5.23 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
                             </svg>
                         </button>
 
-                        <div id="yearDropdown"
-                            class="origin-top-right absolute left-0 md:right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden z-50">
-                            <div class="p-2 max-h-60 overflow-y-auto" id="yearOptions">
-                                <!-- load Checkbox via JS -->
+                        <div id="filterDropdown" class="origin-top-right absolute left-0 md:right-0 mt-2 min-w-96 rounded-md shadow-lg bg-white ring-1
+               ring-black ring-opacity-5 hidden z-50 p-4 space-y-4">
+
+                            <!-- Filter Tahun -->
+                            <div>
+                                <h3 class="font-semibold text-sm mb-2">Filter Tahun</h3>
+                                <div class="p-2 max-h-40 overflow-y-auto border rounded" id="yearOptions">
+                                    <!-- load via JS -->
+                                </div>
+                            </div>
+                            <!-- Tombol Reset -->
+                            <div class="flex justify-end">
+                                <button id="resetFilterBtn"
+                                    class="mt-2 px-3 py-1 bg-gray-200 hover:bg-gray-300 rounded text-sm text-gray-700">
+                                    Reset Filter
+                                </button>
                             </div>
                         </div>
                     </div>
+
 
                     <select id="perPageSelect"
                         class="px-3 py-2 w-42 border text-gray-700 font-medium text-sm border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
@@ -103,10 +92,7 @@
                         class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
                         <i class="fas fa-plus"></i> Tambah
                     </button> --}}
-                    <a href="{{ route('admin.perusahaan.create') }}"
-                        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
-                        <i class="fas fa-plus"></i> Tambah
-                    </a>
+                    <x-insert-btn :route="route('admin.data-usaha.create')" />
                     {{--
                     <form action="{{ route('import.perusahaan') }}" method="POST" enctype="multipart/form-data">
                         @csrf
@@ -115,15 +101,9 @@
                     </form> --}}
 
 
-                    <button id="exportExcelBtn"
-                        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
-                        <i class="fas fa-file-excel"></i> Excel
-                    </button>
+                    <x-export-excel-btn />
+                    <x-export-pdf-btn />
 
-                    <button id="exportPdfBtn"
-                        class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
-                        <i class="fas fa-file-pdf"></i> PDF
-                    </button>
                 </div>
             </div>
         </div>
@@ -141,31 +121,27 @@
                             </th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                 <button class="flex items-center gap-1 hover:text-gray-700"
-                                    onclick="sortData('perusahaan.nama_perusahaan')">
+                                    onclick="sortData('nama_perusahaan')">
                                     <span class="column-header" data-column="nama_perusahaan">Nama Perusahaan</span>
                                     <i class="fas fa-sort text-gray-400"></i>
                                 </button>
                             </th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                <button class="flex items-center gap-1 hover:text-gray-700"
-                                    onclick="sortData('perusahaan.alamat_usaha')">
-                                    <span class="column-header" data-column="alamat_usaha">Alamat Usaha</span>
-                                    <i class="fas fa-sort text-gray-400"></i>
-                                </button>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wider">
+                                <span class="column-header" data-column="alamat_usaha">Alamat Usaha</span>
                             </th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                 <span class="column-header" data-column="nib">NIB</span>
                             </th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wider">
                                 <button class="flex items-center gap-1 hover:text-gray-700"
-                                    onclick="sortData('kbli.kode_kbli')">
-                                    <span class="column-header" data-column="kode_kbli">KBLI</span>
+                                    onclick="sortData('kblis_count')">
+                                    <span class="column-header" data-column="kblis_count">Jumlah KBLI</span>
                                     <i class="fas fa-sort text-gray-400"></i>
                                 </button>
                             </th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                 <button class="flex items-center gap-1 hover:text-gray-700"
-                                    onclick="sortData('perusahaan.tanggal_terbit_oss')">
+                                    onclick="sortData('tanggal_terbit_oss')">
                                     <span class="column-header" data-column="tanggal_terbit_oss">Tanggal Terbit
                                         OSS</span>
                                     <i class="fas fa-sort text-gray-400"></i>
@@ -197,7 +173,7 @@
 
         <!-- Pagination -->
         <div class="bg-white rounded-lg shadow-sm p-4 mt-6">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center md:justify-between justify-center flex-wrap gap-2">
                 <div class="flex items-center gap-2">
                     <span class="text-sm text-gray-700">Menampilkan</span>
                     <span id="showingInfo" class="text-sm font-medium text-gray-900">1-10 dari 100</span>
@@ -310,9 +286,10 @@
 
         // CSRF Token setup
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-        const yearFilterWrapper = document.getElementById('yearFilterWrapper');
-        const yearFilterBtn = document.getElementById('yearFilterBtn');
-        const yearDropdown = document.getElementById('yearDropdown');
+        const filterWrapper = document.getElementById('filterWrapper');
+        const filterBtn = document.getElementById('filterBtn');
+        const filterDropdown = document.getElementById('filterDropdown');
+        const resetFilterBtn = document.getElementById('resetFilterBtn');
         // Initialize
         document.addEventListener('DOMContentLoaded', function () {
             loadData();
@@ -320,19 +297,43 @@
             setupEventListeners();
         });
 
-        // toggle dropdown
-        yearFilterBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            yearDropdown.classList.toggle('hidden');
+        // reset filter
+        resetFilterBtn.addEventListener('click', function () {
+            // reset semua checkbox kategori
+            const checkboxes = filterDropdown.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = false);
 
-            const expanded = yearDropdown.classList.contains('hidden') ? 'false' : 'true';
-            yearFilterBtn.setAttribute('aria-expanded', expanded);
-        })
+            // reset variabel filter
+            selectedYears = []; // kosongkan kategori terpilih
+            currentFilter = '';
+            currentSearch = ''; // reset search
+            currentPage = 1; // mulai ulang halaman
+
+            // reset input search di UI
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.value = '';
+
+            // tutup dropdown filter
+            filterDropdown.classList.add('hidden');
+            filterBtn.setAttribute('aria-expanded', 'false');
+
+            // reload data tanpa filter
+            loadData();
+        });
+
+        // toggle dropdown
+        filterBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            filterDropdown.classList.toggle('hidden');
+            const expanded = filterDropdown.classList.contains('hidden') ? 'false' : 'true';
+            filterBtn.setAttribute('aria-expanded', expanded);
+        });
 
         document.addEventListener('click', function (e) {
             // if dropdown opened & click not in area wrapper
-            if (!yearDropdown.classList.contains('hidden') && !yearFilterWrapper.contains(e.target)) {
-                closeYearDropdown();
+            if (!filterDropdown.classList.contains('hidden') && !filterWrapper.contains(e.target)) {
+                filterDropdown.classList.add('hidden');
+                filterBtn.setAttribute('aria-expanded', 'false');
             }
         })
 
@@ -384,7 +385,7 @@
                     sort_by: currentSort,
                     sort_direction: currentSortDirection,
                     search: currentSearch,
-                    years: selectedYears.join(',')
+                    years: selectedYears.join(','),
                 });
 
                 const response = await fetch(`/admin/perusahaan/data?${params}`);
@@ -426,8 +427,8 @@
             <td class="px-6 py-4 whitespace-nowrap column-data" data-column="nib">
                 <div class="text-sm text-gray-900">${item.nib}</div>
             </td>
-            <td class="px-6 py-4 column-data" data-column="kode_kbli">
-                <div class="text-sm text-gray-900 max-w-xs truncate" title="${item.kode_kbli}">${item.kode_kbli} - ${item.judul_kbli}</div>
+            <td class="px-6 py-4 column-data" data-column="kblis_count">
+                <div class="text-sm text-gray-900 max-w-xs truncate">${item.kblis_count}</div>
             </td>
             <td class="px-6 py-4 whitespace-nowrap column-data" data-column="tanggal_terbit_oss">
                 <div class="text-sm text-gray-900">${formatDate(item.tanggal_terbit_oss)}</div>
@@ -437,10 +438,10 @@
                     <button onclick="viewItem(${item.id})" class="text-blue-600 hover:text-blue-900">
                         <i class="fas fa-eye"></i>
                     </button>
-                    <a href="/admin/edit/perusahaan/${item.id}" class="text-green-600 hover:text-green-900">
+                    <a href="/admin/data-usaha/${item.id}/edit" class="text-green-600 hover:text-green-900">
                         <i class="fas fa-edit"></i>
                     </a>
-                    <button onclick="deleteItem(${item.id_kbli})" class="text-red-600 hover:text-red-900">
+                    <button onclick="deleteItem(${item.id})" class="text-red-600 hover:text-red-900">
                         <i class="fas fa-trash"></i>
                     </button>
                 </div>
@@ -516,7 +517,6 @@
                 console.error('Error loading years: ', error);
             }
         }
-
         // Sort data
         function sortData(column) {
             if (currentSort === column) {
@@ -579,33 +579,33 @@
 
                 const content = document.getElementById('viewContent');
                 content.innerHTML = `
-                                                                                                                                                                                                    <div class="space-y-3">
-                                                                                                                                                                                                        <div>
-                                                                                                                                                                                                            <label class="block text-sm font-semibold text-gray-800">Nama Perusahaan</label>
-                                                                                                                                                                                                            <p class="text-sm text-gray-600">${data.nama_perusahaan}</p>
-                                                                                                                                                                                                        </div>
-                                                                                                                                                                                                        <div>
-                                                                                                                                                                                                            <label class="block text-sm font-semibold text-gray-800">Alamat Usaha</label>
-                                                                                                                                                                                                            <p class="text-sm text-gray-600">${data.alamat_usaha}</p>
-                                                                                                                                                                                                        </div>
-                                                                                                                                                                                                        <div>
-                                                                                                                                                                                                            <label class="block text-sm font-semibold text-gray-800">NIB</label>
-                                                                                                                                                                                                            <p class="text-sm text-gray-600">${data.nib}</p>
-                                                                                                                                                                                                        </div>
-                                                                                                                                                                                                        <div>
-                                                                                                                                                                                                            <label class="block text-sm font-semibold text-gray-800">No Telepon</label>
-                                                                                                                                                                                                            <p class="text-sm text-gray-600">${data.no_telp || '-'}</p>
-                                                                                                                                                                                                        </div>
-                                                                                                                                                                                                        <div>
-                                                                                                                                                                                                            <label class="block text-sm font-semibold text-gray-800">Judul KBLI</label>
-                                                                                                                                                                                                            <p class="text-sm text-gray-600">${data.kbli[0]?.judul_kbli || '-'}</p>
-                                                                                                                                                                                                        </div>
-                                                                                                                                                                                                        <div>
-                                                                                                                                                                                                            <label class="block text-sm font-semibold text-gray-800">Tanggal Terbit OSS</label>
-                                                                                                                                                                                                            <p class="text-sm text-gray-600">${formatDate(data.tanggal_terbit_oss)}</p>
-                                                                                                                                                                                                        </div>
-                                                                                                                                                                                                    </div>
-                                                                                                                                                                                                `;
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-800">Nama Perusahaan</label>
+                    <p class="text-sm text-gray-600">${data.nama_perusahaan || '-'}</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-800">Alamat Usaha</label>
+                    <p class="text-sm text-gray-600">${data.alamat_usaha || '-'}</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-800">NIB</label>
+                    <p class="text-sm text-gray-600">${data.nib || '-'}</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-800">No Telepon</label>
+                    <p class="text-sm text-gray-600">${data.no_telp || '-'}</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-800">Jumlah KBLI</label>
+                    <div class="text-sm text-gray-600">${data.kblis_count}</div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-800">Tanggal Terbit OSS</label>
+                    <p class="text-sm text-gray-600">${data.tanggal_terbit_oss ? formatDate(data.tanggal_terbit_oss) : '-'}</p>
+                </div>
+            </div>
+        `;
 
                 document.getElementById('viewModal').classList.remove('hidden');
 
@@ -694,7 +694,9 @@
         function exportExcel() {
             const params = new URLSearchParams({
                 search: currentSearch,
-                filter_kbli: currentFilter
+                years: selectedYears.join(','),
+                sort_by: currentSort,
+                sort_direction: currentSortDirection,
             });
 
             window.location.href = `/admin/perusahaan/export/excel?${params}`;

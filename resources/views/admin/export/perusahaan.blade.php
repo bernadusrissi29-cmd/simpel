@@ -11,74 +11,70 @@
             margin: 20px;
         }
 
-        .kop-surat-container {
-            position: relative;
-            max-width: 100%;
-            padding: 8px;
+        .header {
+            text-align: center;
             margin-bottom: 30px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
         }
 
-        .kop-surat {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            /* merah */
-            padding: 2 16px;
+        .header h1 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: bold;
         }
 
-        /* Garis bawah ala kop surat */
-        .garis-atas {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            border-bottom: 4px solid #000;
+        .header h2 {
+            margin: 5px 0;
+            font-size: 14px;
+            font-weight: normal;
         }
 
-        .garis-bawah {
-            position: absolute;
-            bottom: -4px;
-            width: 100%;
-            border-bottom: 2px solid #000;
+        .header p {
+            margin: 5px 0;
+            font-size: 12px;
         }
-
 
         .info {
             margin-bottom: 20px;
             font-size: 10px;
         }
 
-        .content {
+        table {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
         }
 
-        .content th,
-        .content td {
+        th,
+        td {
             border: 1px solid #333;
             padding: 6px;
             text-align: left;
             vertical-align: top;
         }
 
-        .content thead {
+        thead {
             display: table-header-group;
         }
 
-        content. tfoot {
+        tfoot {
             display: table-footer-group;
         }
 
-        content. th {
+        th {
             background-color: #f0f0f0;
             font-weight: bold;
             text-align: center;
         }
 
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
         .footer {
             position: fixed;
-            bottom: 2px;
+            bottom: 2;
             right: 20px;
             font-size: 8px;
             color: #666;
@@ -113,9 +109,6 @@
                         <p style="margin: 5px 0 0 0; font-size: 22px">
                             Jl. Frans Seda (Bundaran PU) Telp. (0380)
                             823985, Fax (0380) 823985 - KUPANG<br />
-                            website:
-                            <a href="http://perindagkotakupang.com">http://perindagkotakupang.com</a>
-                            | Email: admin.perindagkotakupang.com
                         </p>
                     </td>
                 </tr>
@@ -125,26 +118,21 @@
         <div class="garis-atas"></div>
         <div class="garis-bawah"></div>
     </div>
-
-
-    <div class="info" style="margin: 0 6px">
-        <p> <span><strong>Total Perusahaan:</strong>
-                {{ $total_perusahaan}} </span> <span style="margin: 0 8px;"><strong>Total Data:</strong>
-                {{ count($data) }} KBLI</span></p>
-
+    <div class="info">
+        <p><strong>Total Data:</strong> {{ count($data) }} Perusahaan</p>
     </div>
 
     @if(count($data) > 0)
-        <table class="content" style="width: 100%; margin: 0 6px;">
+        <table>
             <thead>
                 <tr>
-                    <th style="width: 2%;">No</th>
-                    <th style="width: 22%;">Nama Perusahaan</th>
-                    <th style="width: 22%;">Alamat</th>
-                    <th style="width: 8%;">NIB</th>
-                    <th style="width: 8%;">No. Telepon</th>
-                    <th style="width: 22%;">Judul KBLI</th>
-                    <th style="width: 8%;">Tanggal Terbit OSS</th>
+                    <th style="width: 5%;">No</th>
+                    <th style="width: 25%;">Nama Perusahaan</th>
+                    <th style="width: 25%;">Alamat Usaha</th>
+                    <th style="width: 10%;">NIB</th>
+                    <th style="width: 10%;">Tanggal Terbit OSS</th>
+                    <th style="width: 10%;">No. Telepon</th>
+                    <th style="width: 10%;">Jumlah KBLI</th>
                 </tr>
             </thead>
             <tbody>
@@ -154,9 +142,9 @@
                         <td>{{ $item->nama_perusahaan }}</td>
                         <td>{{ $item->alamat_usaha }}</td>
                         <td>{{ $item->nib }}</td>
+                        <td>{{ $item->tanggal_terbit_oss->format('Y-m-d') }}</td>
                         <td>{{ $item->no_telp }}</td>
-                        <td>{{ $item->judul_kbli }}</td>
-                        <td>{{ $item->tanggal_terbit_oss }}</td>
+                        <td>{{ $item->kblis->count() }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -168,7 +156,7 @@
     @endif
 
     <div class="footer">
-        Dicetak pada: {{ date('d F Y H:i:s') }}
+        Dicetak pada: {{ date('d F Y') }}
     </div>
 </body>
 

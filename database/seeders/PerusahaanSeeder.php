@@ -14,12 +14,12 @@ class PerusahaanSeeder extends Seeder
      */
     public function run(): void
     {
-        $kbli = Kbli::factory(10)->create();
+        $kbli = Kbli::all("id");
 
         // Generate 5 perusahaan
-        Perusahaan::factory(5)->create()->each(function ($perusahaan) use ($kbli) {
+        Perusahaan::factory(100)->create()->each(function ($perusahaan) use ($kbli) {
             // Random ambil 2-4 KBLI untuk tiap perusahaan
-            $perusahaan->kbli()->attach(
+            $perusahaan->kblis()->attach(
                 $kbli->random(rand(2, 4))->pluck('id')->toArray()
             );
         });

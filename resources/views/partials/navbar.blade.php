@@ -1,6 +1,6 @@
 {{-- resources/views/components/navbar.blade.php --}}
 <nav class="bg-white rounded-xl shadow-lg border-b border-gray-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
             <!-- Logo -->
             <div class="flex items-center">
@@ -16,16 +16,20 @@
             <div class="hidden md:block">
                 <div class="ml-10 flex items-baseline space-x-4">
                     <a href="{{ route('dashboard') }}"
-                        class="menu-item {{ request()->routeIs('dashboard') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} px-4 py-2 rounded-md text-sm font-medium transition-all duration-200">
+                        class="menu-item {{ request()->routeIs('dashboard') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} px-4 py-2 rounded-md text-sm font-medium transition-all duration-200">
                         Dashboard
                     </a>
-                    <a href="{{ route('admin.perusahaan.index') }}"
-                        class="menu-item {{ request()->routeIs('perusahaan.*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} px-4 py-2 rounded-md text-sm font-medium transition-all duration-200">
-                        Perusahaan
+                    <a href="{{ route('admin.data-usaha.index') }}"
+                        class="menu-item {{ request()->routeIs('admin.data-usaha.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} px-4 py-2 rounded-md text-sm font-medium transition-all duration-200">
+                        Data Usaha
                     </a>
                     <a href="{{ route('admin.kbli.index') }}"
-                        class="menu-item {{ request()->routeIs('kbli.*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} px-4 py-2 rounded-md text-sm font-medium transition-all duration-200">
+                        class="menu-item {{ request()->routeIs('admin.kbli.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} px-4 py-2 rounded-md text-sm font-medium transition-all duration-200">
                         KBLI
+                    </a>
+                    <a href="{{ route('admin.perusahaan.index') }}"
+                        class="menu-item {{ request()->routeIs('admin.perusahaan.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} px-4 py-2 rounded-md text-sm font-medium transition-all duration-200">
+                        Perusahaan
                     </a>
                 </div>
             </div>
@@ -55,16 +59,20 @@
     <div id="mobile-menu" class="md:hidden hidden transition-all duration-300 ease-in-out overflow-hidden">
         <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-gray-200">
             <a href="{{ route('dashboard') }}"
-                class="mobile-menu-item {{ request()->routeIs('dashboard') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">
+                class="mobile-menu-item {{ request()->routeIs('dashboard') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">
                 Dashboard
             </a>
-            <a href="{{ route('admin.perusahaan.index') }}"
-                class="mobile-menu-item {{ request()->routeIs('perusahaan.*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">
-                Perusahaan
+            <a href="{{ route('admin.data-usaha.index') }}"
+                class="mobile-menu-item {{ request()->routeIs('admin.data-usaha.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">
+                Data Usaha
             </a>
             <a href="{{ route('admin.kbli.index') }}"
-                class="mobile-menu-item {{ request()->routeIs('kbli.*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">
+                class="mobile-menu-item {{ request()->routeIs('admin.kbli.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">
                 KBLI
+            </a>
+            <a href="{{ route('admin.perusahaan.index') }}"
+                class="mobile-menu-item {{ request()->routeIs('admin.perusahaan.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">
+                Perusahaan
             </a>
         </div>
     </div>

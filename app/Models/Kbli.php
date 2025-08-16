@@ -13,7 +13,12 @@ class Kbli extends Model
 
     public function perusahaans()
     {
-        return $this->belongsToMany(Perusahaan::class, 'perusahaan_kbli');
+        return $this->belongsToMany(
+            Perusahaan::class,
+            'perusahaan_kbli',
+            'kbli_id',
+            'perusahaan_id'
+        );
     }
 
     public function perusahaanKbli()

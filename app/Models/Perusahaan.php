@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Carbon\Carbon;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Perusahaan extends Model
 {
@@ -14,10 +16,14 @@ class Perusahaan extends Model
         'tanggal_terbit_oss' => 'date'
     ];
 
-
-    public function kbli()
+    public function kblis()
     {
-        return $this->belongsToMany(Kbli::class, 'perusahaan_kbli');
+        return $this->belongsToMany(
+            Kbli::class,
+            'perusahaan_kbli',
+            'perusahaan_id',
+            'kbli_id'
+        );
     }
 
     public function perusahaanKbli()

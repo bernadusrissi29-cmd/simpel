@@ -34,11 +34,11 @@ return new class extends Migration
 
         Schema::create('perusahaan_kbli', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('id_perusahaan')->constrained('perusahaan')->onDelete('cascade');
-            $table->foreignId('id_kbli')->constrained('kbli')->onDelete('cascade');
+            $table->foreignId('perusahaan_id')->constrained('perusahaan')->onDelete('cascade');
+            $table->foreignId('kbli_id')->constrained('kbli')->onDelete('cascade');
             $table->timestamps();
 
-            $table->unique(['id_perusahaan', 'id_kbli']);
+            $table->unique(['perusahaan_id', 'kbli_id']);
         });
     }
 

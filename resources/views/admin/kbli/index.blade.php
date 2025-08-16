@@ -21,7 +21,7 @@
 </head>
 
 <body class="bg-gray-100">
-    <div class="container font-tiktoksans mx-auto px-4 py-2">
+    <div class="max-w-full font-tiktoksans mx-auto px-4 py-2">
         <!-- Header -->
         {{-- navbar --}}
         <header class="mb-3">
@@ -30,26 +30,10 @@
         @include('partials.header')
 
         {{-- statistic card --}}
-        {{-- <div class="bg-white rounded-lg shadow-sm w-full p-6 mb-6">
-            <div class="grid grid-cols-3 gap-4 w-full">
-                <div class="rounded-lg basis-1/4 bg-white p-4 shadow">
-                    <h3 class="text-sm font-medium text-gray-500">Total Perusahaan</h3>
-                    <p class="text-2xl font-bold text-blue-600">{{ number_format($totalPerusahaan) }}</p>
-                </div>
-                <div class="rounded-lg basis-1/4 bg-white p-4 shadow">
-                    <h3 class="text-sm font-medium text-gray-500">KBLI Terdaftar</h3>
-                    <p class="text-2xl font-bold text-green-600">
-                        {{ number_format($kbliTerdaftar) }}
-                    </p>
-                </div>
-                <div class="rounded-lg basis-1/4 bg-white p-4 shadow">
-                    <h3 class="text-sm font-medium text-gray-500">Perusahaan Tahun Ini</h3>
-                    <p class="text-2xl font-bold text-indigo-600">{{ $perusahaanTahunIni }}</p>
-                </div>
-            </div>
+        <div class="bg-white rounded-lg shadow-sm w-full p-6 mb-6">
+            <x-statistics-card :data="$stats" />
 
-        </div> --}}
-
+        </div>
         <!-- Controls Panel -->
         <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
             <div class="flex flex-wrap gap-4 items-center justify-between">
@@ -62,34 +46,59 @@
                     </div>
                 </div>
 
+
                 <!-- Filter -->
                 <div class="flex gap-2">
+                    <div class="flex gap-2">
+                        <div class="relative inline-block text-left" id="filterWrapper">
+                            <button type="button" id="filterBtn" class="inline-flex justify-center w-full rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white
+               text-sm font-medium text-gray-700 hover:bg-gray-50" aria-expanded="false" aria-haspopup="true">
+                                Filter
+                                <svg class="-mr-1 ml-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                                    fill="currentColor">
+                                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.08 1.04l-4.25
+                   4.25a.75.75 0 01-1.08 0L5.23 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
 
-                    <select id="perPageSelect"
-                        class="px-3 py-2 w-42 border text-gray-700 font-medium text-sm border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        <option value="10">10 per hal</option>
-                        <option value="25">25 per hal</option>
-                        <option value="50">50 per hal</option>
-                        <option value="100">100 per hal</option>
-                    </select>
+                            <div id="filterDropdown" class="origin-top-right absolute left-0 md:right-0 mt-2 min-w-96 rounded-md shadow-lg bg-white ring-1
+               ring-black ring-opacity-5 hidden z-50 p-4 space-y-4">
+
+                                <!-- Filter Kategori -->
+                                <div>
+                                    <h3 class="font-semibold text-sm mb-2">Filter Kategori</h3>
+                                    <div class="p-2 max-h-40 overflow-y-auto border rounded" id="categoryOptions">
+                                        <!-- load via JS -->
+                                    </div>
+                                </div>
+                                <!-- Tombol Reset -->
+                                <div class="flex justify-end">
+                                    <button id="resetFilterBtn"
+                                        class="mt-2 p-2 bg-gray-300 hover:bg-gray-400 rounded text-sm text-gray-900">
+                                        Reset Filter
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <select id="perPageSelect"
+                            class="px-3 py-2 w-42 border text-gray-700 font-medium text-sm border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <option value="10">10 per hal</option>
+                            <option value="25">25 per hal</option>
+                            <option value="50">50 per hal</option>
+                            <option value="100">100 per hal</option>
+                        </select>
+                    </div>
                 </div>
-
                 <!-- Action Buttons -->
                 <div class="flex gap-2">
                     <button id="addBtn"
                         class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
                         <i class="fas fa-plus"></i> Tambah
                     </button>
-
-                    <button id="exportExcelBtn"
-                        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
-                        <i class="fas fa-file-excel"></i> Excel
-                    </button>
-
-                    <button id="exportPdfBtn"
-                        class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
-                        <i class="fas fa-file-pdf"></i> PDF
-                    </button>
+                    <x-export-excel-btn />
+                    <x-export-pdf-btn />
                 </div>
             </div>
         </div>
@@ -107,15 +116,15 @@
                             </th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                 <button class="flex items-center gap-1 hover:text-gray-700"
-                                    onclick="sortData('perusahaan.nama_perusahaan')">
-                                    <span class="column-header" data-column="nama_perusahaan">Nama Perusahaan</span>
+                                    onclick="sortData('kode_kbli')">
+                                    <span class="column-header" data-column="kode_kbli">Kode KBLI</span>
                                     <i class="fas fa-sort text-gray-400"></i>
                                 </button>
                             </th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                 <button class="flex items-center gap-1 hover:text-gray-700"
-                                    onclick="sortData('kbli.kode_kbli')">
-                                    <span class="column-header" data-column="kode_kbli">KBLI</span>
+                                    onclick="sortData('judul_kbli')">
+                                    <span class="column-header" data-column="judul_kbli">Judul KBLI</span>
                                     <i class="fas fa-sort text-gray-400"></i>
                                 </button>
                             </th>
@@ -145,8 +154,8 @@
 
         <!-- Pagination -->
         <div class="bg-white rounded-lg shadow-sm p-4 mt-6">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
+            <div class="flex items-center md:justify-between justify-center flex-wrap gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
                     <span class="text-sm text-gray-700">Menampilkan</span>
                     <span id="showingInfo" class="text-sm font-medium text-gray-900">1-10 dari 100</span>
                     <span class="text-sm text-gray-700">data</span>
@@ -171,15 +180,14 @@
             <form id="kbliForm" class="overflow-scroll">
                 <div class="space-y-3">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Perusahaan</label>
-                        <select id="perusahaan_id" name="perusahaan_id" required class="slim-select">
-                        </select>
-
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Kode KBLI</label>
+                        <input id="kode_kbli" name="kode_kbli" required type="number"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-1 focus:ring-blue-500 focus:border-blue-500" />
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Judul KBLI</label>
                         <textarea id="judul_kbli" name="judul_kbli" required rows="2"
-                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-1 focus:ring-blue-500 focus:border-blue-500"></textarea>
                     </div>
                 </div>
 
@@ -197,49 +205,80 @@
         </div>
     </div>
 
-    <!-- View Modal -->
-    <div id="viewModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-        <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-semibold">Detail Perusahaan</h3>
-                <button id="closeViewModal" class="text-gray-400 hover:text-gray-600">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-
-            <div id="viewContent" class="space-y-3">
-                <!-- Content will be loaded here -->
-            </div>
-
-            <div class="flex justify-end mt-6">
-                <button id="closeViewBtn" class="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200">
-                    Tutup
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- JavaScript -->
     <script>
         // Global variables
         let currentPage = 1;
-        let currentSort = 'perusahaan.nama_perusahaan';
+        let currentSort = 'kode_kbli';
         let currentSortDirection = 'asc';
         let currentSearch = '';
         let currentFilter = '';
         let currentPerPage = 10;
         let editingId = null;
-        let perusahaanSelect;
+        let selectedCategories = [];
         let slim;
 
 
         // CSRF Token setup
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-        // Initialize
+
+        // filter
+        const filterWrapper = document.getElementById('filterWrapper');
+        const filterBtn = document.getElementById('filterBtn');
+        const filterDropdown = document.getElementById('filterDropdown');
+        const resetFilterBtn = document.getElementById('resetFilterBtn');
+        const categoryOptions = document.getElementById('categoryOptions');
+
+        // inisialisasi
         document.addEventListener('DOMContentLoaded', function () {
             loadData();
+            loadCategoryOptions();
             setupEventListeners();
         });
+
+        resetFilterBtn.addEventListener('click', function () {
+            // reset semua checkbox kategori
+            const checkboxes = categoryOptions.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = false);
+
+            // reset variabel filter
+            selectedCategories = []; // kosongkan kategori terpilih
+            currentFilter = '';
+            currentSearch = ''; // kalau mau reset search juga
+            currentPage = 1; // mulai lagi dari page pertama
+
+            // reset input search di UI
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.value = '';
+
+            // tutup dropdown filter
+            filterDropdown.classList.add('hidden');
+            filterBtn.setAttribute('aria-expanded', 'false');
+
+            // reload data tanpa filter
+            loadData();
+        });
+
+        // toggle dropdown
+        filterBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            filterDropdown.classList.toggle('hidden');
+            const expanded = filterDropdown.classList.contains('hidden') ? 'false' : 'true';
+            filterBtn.setAttribute('aria-expanded', expanded);
+        });
+
+        document.addEventListener('click', function (e) {
+            // if dropdown opened & click not in area wrapper
+            if (!filterDropdown.classList.contains('hidden') && !filterWrapper.contains(e.target)) {
+                filterDropdown.classList.add('hidden');
+                filterBtn.setAttribute('aria-expanded', 'false');
+            }
+        })
+
+        function closeCategoryDropdown() {
+            categoryDropdown.classList.add('hidden');
+            categoryFilterBtn.setAttribute('aria-expanded', 'false');
+        }
 
         // Setup event listeners
         function setupEventListeners() {
@@ -284,6 +323,7 @@
                     sort_by: currentSort,
                     sort_direction: currentSortDirection,
                     search: currentSearch,
+                    categories: selectedCategories.join(',')
                 });
 
                 const response = await fetch(`/admin/kbli/data?${params}`);
@@ -302,26 +342,26 @@
         }
 
         // load perusahaan
-        async function loadPerusahaanOptions() {
-            try {
-                const response = await fetch('/admin/kbli/options');
-                if (!response.ok) throw new Error('Gagal mengambil data perusahaan');
+        // async function loadPerusahaanOptions() {
+        //     try {
+        //         const response = await fetch('/admin/kbli/options');
+        //         if (!response.ok) throw new Error('Gagal mengambil data perusahaan');
 
-                const perusahaanList = await response.json();
+        //         const perusahaanList = await response.json();
 
-                const select = document.getElementById('perusahaan_id');
-                select.innerHTML = '<option value="" disabled selected>Pilih perusahaan</option>' +
-                    perusahaanList.map(p => `
-                <option value="${p.id}">${p.nama_perusahaan}</option>
-            `).join('');
+        //         const select = document.getElementById('perusahaan_id');
+        //         select.innerHTML = '<option value="" disabled selected>Pilih perusahaan</option>' +
+        //             perusahaanList.map(p => `
+        //         <option value="${p.id}">${p.nama_perusahaan}</option>
+        //     `).join('');
 
-                initSlimSelect();
+        //         initSlimSelect();
 
-            } catch (error) {
-                console.error('Gagal load perusahaan:', error);
-                showNotification('Gagal load perusahaan', 'error');
-            }
-        }
+        //     } catch (error) {
+        //         console.error('Gagal load perusahaan:', error);
+        //         showNotification('Gagal load perusahaan', 'error');
+        //     }
+        // }
 
         // Render table
         function renderTable(data) {
@@ -338,17 +378,14 @@
             tbody.innerHTML = data.map((item, index) => `
                                                                                                                                                                                                 <tr class="hover:bg-gray-50 font-opensans">
                                                                                                                                                                                                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${startNumber + index + 1}</td>
-                                                                                                                                                                                                    <td class="px-6 py-4 whitespace-nowrap column-data" data-column="nama_perusahaan">
-                                                                                                                                                                                                        <div class="text-sm font-medium text-gray-900">${item.nama_perusahaan}</div>
-                                                                                                                                                                                                    </td>
                                                                                                                                                                                                     <td class="px-6 py-4 column-data" data-column="kode_kbli">
-                                                                                                                                                                                                        <div class="text-sm text-gray-900 max-w-xs truncate" title="${item.kode_kbli}">${item.kode_kbli} - ${item.judul_kbli}</div>
+                                                                                                                                                                                                        <div class="text-sm text-gray-900 max-w-xs truncate" title="${item.kode_kbli}">${item.kode_kbli}</div>
+                                                                                                                                                                                                    </td>
+                                                                                                                                                                                                    <td class="px-6 py-4 whitespace-nowrap column-data" data-column="judul_kbli">
+                                                                                                                                                                                                        <div class="text-sm font-medium text-gray-900">${item.judul_kbli}</div>
                                                                                                                                                                                                     </td>
                                                                                                                                                                                                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                                                                                                                                                                                         <div class="flex gap-2">
-                                                                                                                                                                                                            <button onclick="viewItem(${item.id})" class="text-blue-600 hover:text-blue-900">
-                                                                                                                                                                                                                <i class="fas fa-eye"></i>
-                                                                                                                                                                                                            </button>
                                                                                                                                                                                                             <button onclick="editItem(${item.id})" class="text-indigo-600 hover:text-indigo-900">
                                                                                                                                                                                                                 <i class="fas fa-edit"></i>
                                                                                                                                                                                                             </button>
@@ -400,6 +437,34 @@
             document.getElementById('showingInfo').textContent = `${from}-${to} dari ${total}`;
         }
 
+        async function loadCategoryOptions() {
+            try {
+                const response = await fetch('/admin/kbli/categories');
+                const categories = await response.json();
+
+                const container = document.getElementById('categoryOptions');
+                container.innerHTML = Object.entries(categories).map(([nama, kode]) => `
+            <label class="flex items-center space-x-2">
+                <input type="checkbox" value="${kode}" class="category-checkbox">
+                <span>${kode} - ${nama}</span>
+            </label>
+        `).join('');
+                // event listeners checkbox
+                document.querySelectorAll('.category-checkbox').forEach(checkbox => {
+                    checkbox.addEventListener('change', function () {
+                        if (this.checked) {
+                            selectedCategories.push(this.value);
+                        } else {
+                            selectedCategories = selectedCategories.filter((y => y !== this.value));
+                        }
+                        loadData();
+                    })
+                })
+            } catch (error) {
+                console.error('Error loading categories: ', error);
+            }
+        }
+
         // Sort data
         function sortData(column) {
             if (currentSort === column) {
@@ -421,56 +486,25 @@
 
         // Show add modal
         function showAddModal() {
-            loadPerusahaanOptions();
             editingId = null;
             document.getElementById('modalTitle').textContent = 'Tambah Data KBLI';
             document.getElementById('kbliForm').reset();
-            document.getElementById('perusahaan_id').selectedIndex = 0;
             document.getElementById('formModal').classList.remove('hidden');
         }
 
         // Edit item
         async function editItem(id) {
             try {
-                loadPerusahaanOptions();
                 const response = await fetch(`/admin/kbli/${id}`);
                 const data = await response.json();
                 editingId = id;
                 document.getElementById('modalTitle').textContent = 'Edit Data KBLI';
 
                 // Fill form
-                document.getElementById('perusahaan_id').value = data.perusahaan_id;
+                document.getElementById('kode_kbli').value = data.kode_kbli;
                 document.getElementById('judul_kbli').value = data.judul_kbli;
 
                 document.getElementById('formModal').classList.remove('hidden');
-
-            } catch (error) {
-                console.error('Error loading item:', error);
-                showNotification('Error loading data', 'error');
-            }
-        }
-
-        // View item
-        async function viewItem(id) {
-            try {
-                const response = await fetch(`/admin/kbli/${id}`);
-                const data = await response.json();
-
-                const content = document.getElementById('viewContent');
-                content.innerHTML = `
-                                                                                                                                                                                                    <div class="space-y-3">
-                                                                                                                                                                                                        <div>
-                                                                                                                                                                                                            <label class="block text-sm font-semibold text-gray-800">Nama Perusahaan</label>
-                                                                                                                                                                                                            <p class="text-sm text-gray-700">${data.perusahaan.nama_perusahaan || '-'}</p>
-                                                                                                                                                                                                        </div>
-                                                                                                                                                                                                        <div>
-                                                                                                                                                                                                            <label class="block text-sm font-semibold text-gray-800">Judul KBLI</label>
-                                                                                                                                                                                                            <p class="text-sm text-gray-700">${data.judul_kbli || '-'}</p>
-                                                                                                                                                                                                        </div>
-                                                                                                                                                                                                    </div>
-                                                                                                                                                                                                `;
-
-                document.getElementById('viewModal').classList.remove('hidden');
 
             } catch (error) {
                 console.error('Error loading item:', error);
@@ -557,6 +591,9 @@
         function exportExcel() {
             const params = new URLSearchParams({
                 search: currentSearch,
+                categories: selectedCategories.join(','),
+                sort_by: currentSort,
+                sort_direction: currentSortDirection,
             });
 
             window.location.href = `/admin/kbli/export/excel?${params}`;
@@ -566,6 +603,7 @@
         function exportPdf() {
             const params = new URLSearchParams({
                 search: currentSearch,
+                categories: selectedCategories.join(','),
                 sort_by: currentSort,
                 sort_direction: currentSortDirection,
             });

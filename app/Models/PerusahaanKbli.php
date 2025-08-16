@@ -8,8 +8,8 @@ class PerusahaanKbli extends Model
 {
     protected $table = "perusahaan_kbli";
     protected $fillable = [
-        'id_perusahaan',
-        'id_kbli'
+        'perusahaan_id',
+        'kbli_id'
     ];
 
     public function perusahaan()

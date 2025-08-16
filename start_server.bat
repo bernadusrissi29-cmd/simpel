@@ -1,0 +1,3 @@
+@echo off
+cd /d D:\laragon\www\simpel
+D:\laragon\bin\php\php-8.3.23-Win32-vs16-x64\php.exe artisan serve --host=0.0.0.0 --port=8080

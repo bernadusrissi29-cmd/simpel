@@ -16,41 +16,66 @@ class PerusahaanController extends Controller
 {
     public function index()
     {
-        // Untuk menampilkan halaman index dengan wizard form
-        $kbliOptions = Kbli::all();
-        return view('admin.perusahaan.index', compact('kbliOptions'));
-    }
+        $perusahaan = Perusahaan::all();
+        $totalPerusahaan = Perusahaan::pluck('nib')->map(function ($item) {
+            return strtolower(trim($item));
+        })->unique()->count();
+        $perusahaanKbliTerbanyak = Perusahaan::withCount('kblis')->orderBy('kblis_count', 'desc')->first();
 
-    public function show($id)
-    {
-        try {
-            $perusahaan = Perusahaan::with('kbli')->findOrFail($id);
-            return response()->json($perusahaan);
-        } catch (\Exception $e) {
-            Log::error('Error in show: ' . $e->getMessage());
-            return response()->json(['error' => 'Data tidak ditemukan'], 404);
-        }
+        // $totalPerusahaan = Perusahaan::count();
+        $currentYear = Carbon::now()->year;
+        $perusahaanTahunIni = Perusahaan::whereYear('tanggal_terbit_oss', $currentYear)->count();
+
+        $stats = [
+            [
+                'label' => 'Total Perusahaan',
+                'value' => number_format($totalPerusahaan),
+                'color' => 'text-blue-600',
+            ],
+            [
+                'label' => 'Perusahaan Tahun Ini',
+                'value' => number_format($perusahaanTahunIni),
+                'color' => 'text-blue-600',
+            ],
+        ];
+
+        return view('admin.perusahaan.index', [
+            'perusahaan' => $perusahaan,
+            'stats' => $stats,
+        ]);
     }
 
     public function getData(Request $request)
     {
         try {
-            $query = Perusahaan::with(['kbli' => function ($q) {
-                $q->select('id', 'kode_kbli', 'judul_kbli');
-            }])->select('id', 'nama_perusahaan', 'alamat_usaha', 'nib', 'tanggal_terbit_oss');
+            // Mulai Query
+            $query = Perusahaan::withCount('kblis');
 
             // Search
             if ($request->filled('search')) {
-                $query->where(function ($q) use ($request) {
-                    $q->where('nama_perusahaan', 'LIKE', '%' . $request->search . '%')
-                        ->orWhere('nib', 'LIKE', '%' . $request->search . '%')
-                        ->orWhere('alamat_usaha', 'LIKE', '%' . $request->search . '%');
+                $search = $request->search;
+                $query->where(function ($q) use ($search) {
+                    $q->where('nama_perusahaan', 'LIKE', "%{$search}%")
+                        ->orWhere('nib', 'LIKE', "%{$search}%")
+                        ->orWhere('alamat_usaha', 'LIKE', "%{$search}%");
                 });
             }
 
+            // filter by years
+            // Filter by years
+            if ($request->filled('years')) {
+                $years = explode(',', $request->years);
+                $query->whereIn(DB::raw('YEAR(tanggal_terbit_oss)'), $years);
+            }
+
             // Sorting
-            $sortBy = in_array($request->sort_by, ['nama_perusahaan', 'nib', 'tanggal_terbit_oss']) ? $request->sort_by : 'nama_perusahaan';
-            $sortDirection = in_array($request->sort_direction, ['asc', 'desc']) ? $request->sort_direction : 'asc';
+            $sortBy = in_array($request->sort_by, ['nama_perusahaan', 'kblis_count', 'tanggal_terbit_oss'])
+                ? $request->sort_by
+                : 'nama_perusahaan';
+
+            $sortDirection = in_array($request->sort_direction, ['asc', 'desc'])
+                ? $request->sort_direction
+                : 'asc';
 
             $query->orderBy($sortBy, $sortDirection);
 
@@ -64,6 +89,31 @@ class PerusahaanController extends Controller
             return response()->json(['error' => 'Terjadi kesalahan saat memuat data'], 500);
         }
     }
+    public function getYears()
+    {
+        try {
+            $startYear = 2018;
+            $currentYear = now()->year;
+
+            $years = range($startYear, $currentYear);
+
+            return response()->json($years);
+        } catch (\Exception $e) {
+            Log::error('Error in getYears: ' . $e->getMessage());
+            return response()->json(['error' => 'Terjadi kesalahan saat memuat data tahun'], 500);
+        }
+    }
+
+    public function show($id)
+    {
+        try {
+            $perusahaan = Perusahaan::withCount('kblis')->findOrFail($id);
+            return response()->json($perusahaan);
+        } catch (\Exception $e) {
+            Log::error('Error in show: ' . $e->getMessage());
+            return response()->json(['error' => 'Data tidak ditemukan'], 404);
+        }
+    }
 
     public function store(Request $request)
     {
@@ -72,8 +122,7 @@ class PerusahaanController extends Controller
             'alamat_usaha' => 'required|string',
             'nib' => 'required|string|max:50|unique:perusahaan,nib',
             'tanggal_terbit_oss' => 'required|date',
-            'kbli_ids' => 'array',
-            'kbli_ids.*' => 'exists:kbli,id'
+            'no_telp' => 'numeric',
         ]);
 
         DB::beginTransaction();
@@ -82,13 +131,9 @@ class PerusahaanController extends Controller
                 'nama_perusahaan',
                 'alamat_usaha',
                 'nib',
-                'tanggal_terbit_oss'
+                'tanggal_terbit_oss',
+                'no_telp'
             ]));
-
-            // Attach KBLI if provided
-            if ($request->has('kbli_ids') && is_array($request->kbli_ids)) {
-                $perusahaan->kbli()->sync($request->kbli_ids);
-            }
 
             DB::commit();
             return response()->json(['success' => true, 'message' => 'Data berhasil ditambahkan']);
@@ -106,8 +151,7 @@ class PerusahaanController extends Controller
             'alamat_usaha' => 'required|string',
             'nib' => 'required|string|max:50|unique:perusahaan,nib,' . $id,
             'tanggal_terbit_oss' => 'required|date',
-            'kbli_ids' => 'array',
-            'kbli_ids.*' => 'exists:kbli,id'
+            'no_telp' => 'numeric',
         ]);
 
         DB::beginTransaction();
@@ -117,15 +161,9 @@ class PerusahaanController extends Controller
                 'nama_perusahaan',
                 'alamat_usaha',
                 'nib',
-                'tanggal_terbit_oss'
+                'tanggal_terbit_oss',
+                'no_telp',
             ]));
-
-            // Sync KBLI
-            if ($request->has('kbli_ids') && is_array($request->kbli_ids)) {
-                $perusahaan->kbli()->sync($request->kbli_ids);
-            } else {
-                $perusahaan->kbli()->detach();
-            }
 
             DB::commit();
             return response()->json(['success' => true, 'message' => 'Data berhasil diupdate']);
@@ -140,7 +178,7 @@ class PerusahaanController extends Controller
     {
         try {
             $perusahaan = Perusahaan::findOrFail($id);
-            $perusahaan->kbli()->detach(); // Remove relationships first
+            $perusahaan->kblis()->detach(); // Remove relationships first
             $perusahaan->delete();
             return response()->json(['success' => true, 'message' => 'Data berhasil dihapus']);
         } catch (\Exception $e) {
@@ -151,7 +189,7 @@ class PerusahaanController extends Controller
 
     public function exportExcel(Request $request)
     {
-        $query = Perusahaan::with('kbli');
+        $query = Perusahaan::withCount('kblis');
 
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
@@ -160,6 +198,16 @@ class PerusahaanController extends Controller
                     ->orWhere('alamat_usaha', 'LIKE', '%' . $request->search . '%');
             });
         }
+
+        $sortBy = in_array($request->sort_by, ['nama_perusahaan', 'kblis_count', 'tanggal_terbit_oss'])
+            ? $request->sort_by
+            : 'nama_perusahaan';
+
+        $sortDirection = in_array($request->sort_direction, ['asc', 'desc'])
+            ? $request->sort_direction
+            : 'asc';
+
+        $query->orderBy($sortBy, $sortDirection);
 
         $data = $query->get();
 
@@ -178,21 +226,22 @@ class PerusahaanController extends Controller
                         $item->alamat_usaha,
                         $item->nib,
                         $item->tanggal_terbit_oss->format('Y-m-d'),
-                        $item->kbli->pluck('judul_kbli')->implode(', ')
+                        $item->no_telp,
+                        $item->kblis->count()
                     ];
                 })->toArray();
             }
 
             public function headings(): array
             {
-                return ['Nama Perusahaan', 'Alamat Usaha', 'NIB', 'Tanggal Terbit OSS', 'KBLI'];
+                return ['Nama Perusahaan', 'Alamat Usaha', 'NIB', 'Tanggal Terbit OSS', 'No.Telepon', 'Jumlah KBLI'];
             }
         }, 'data_perusahaan_' . now()->format('Y-m-d_H-i-s') . '.xlsx');
     }
 
     public function exportPdf(Request $request)
     {
-        $query = Perusahaan::with('kbli');
+        $query = Perusahaan::withCount('kblis');
 
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
@@ -202,9 +251,19 @@ class PerusahaanController extends Controller
             });
         }
 
+        $sortBy = in_array($request->sort_by, ['nama_perusahaan', 'kblis_count', 'tanggal_terbit_oss'])
+            ? $request->sort_by
+            : 'nama_perusahaan';
+
+        $sortDirection = in_array($request->sort_direction, ['asc', 'desc'])
+            ? $request->sort_direction
+            : 'asc';
+
+        $query->orderBy($sortBy, $sortDirection);
+
         $data = $query->get();
 
-        $pdf = PDF::loadView('admin.perusahaan-pdf-export', compact('data'));
+        $pdf = PDF::loadView('admin.export.perusahaan', compact('data'));
         $pdf->setPaper('A4', 'landscape');
 
         return $pdf->download('data_perusahaan_' . now()->format('Y-m-d_H-i-s') . '.pdf');
