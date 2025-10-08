@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dashboard Aplikasi Web Dinas</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+            /* Custom backdrop blur for better browser support */
+            .backdrop-blur-custom {
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
+
+            /* Hover animations */
+            .app-card:hover {
+                transform: translateY(-4px);
+                transition: all 0.3s ease;
+            }
+
+            .app-icon {
+                transition: transform 0.3s ease;
+            }
+
+            .app-card:hover .app-icon {
+                transform: scale(1.1);
+            }
+
+            /* Background image styling */
+            .bg-office {
+                background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNilIcpeDKNOtICgxpX8goqQRfyX420YfzSg&s");
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+            }
+        </style>
+    </head>
+    <body class="min-h-screen bg-office relative">
+        <!-- Overlay untuk menggelapkan background -->
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+        <!-- Header -->
+        <header class="relative z-10 w-full mx-auto pt-8 mb-8">
+            <h1
+                class="text-2xl w-1/2 text-center mx-auto font-bold text-white drop-shadow-lg mb-2"
+            >
+                Sistem Informasi Dinas Perindustrian dan Perdagangan Kota Kupang
+            </h1>
+            <p class="text-lg text-center text-gray-200 drop-shadow-md">
+                Portal Aplikasi Web Terintegrasi
+            </p>
+        </header>
+
+        <!-- Main Content -->
+        <main
+            class="relative z-10 flex items-center justify-center min-h-[60vh] px-4"
+        >
+            <!-- Card dengan backdrop blur -->
+            <div
+                class="backdrop-blur-custom bg-white/10 border border-white/20 rounded-2xl shadow-2xl p-4 max-w-2xl w-full"
+            >
+                <h2
+                    class="text-2xl font-semibold text-white text-center mb-8 drop-shadow-lg"
+                >
+                    Pilih Aplikasi
+                </h2>
+
+                <!-- Grid untuk aplikasi -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Aplikasi 1: SIMPEG -->
+                    <div
+                        class="app-card bg-white/20 backdrop-blur-sm border border-white/30 rounded-xl p-6 text-center cursor-pointer hover:bg-white/25 transition-all duration-300 shadow-lg"
+                        onclick="window.open('/admin/dashboard', '_blank')"
+                    >
+                        <div class="app-icon mb-4 flex justify-center">
+                            <!-- Icon SIMPEG -->
+                            <div
+                                class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg"
+                            >
+                                <svg
+                                    class="w-8 h-8 text-white"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"
+                                    ></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3
+                            class="text-lg font-semibold text-white mb-2 drop-shadow-md"
+                        >
+                            PERIZINAN
+                        </h3>
+                        <p class="text-sm text-gray-200 drop-shadow-sm">
+                            Sistem Informasi Pengelolaan Data Perizanan Berusaha
+                        </p>
+                    </div>
+
+                    <!-- Aplikasi 2: SIKDA -->
+                    <div
+                        class="app-card bg-white/20 backdrop-blur-sm border border-white/30 rounded-xl p-6 text-center cursor-pointer hover:bg-white/25 transition-all duration-300 shadow-lg"
+                        onclick="window.open('/admin/stok', '_blank')"
+                    >
+                        <div class="app-icon mb-4 flex justify-center">
+                            <!-- Icon SIKDA -->
+                            <div
+                                class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center shadow-lg"
+                            >
+                                <svg
+                                    class="w-8 h-8 text-white"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                    ></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3
+                            class="text-lg font-semibold text-white mb-2 drop-shadow-md"
+                        >
+                            STOK
+                        </h3>
+                        <p class="text-sm text-gray-200 drop-shadow-sm">
+                            Sistem Informasi Manajemen STOK
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Footer info -->
+                <div class="mt-8 text-center">
+                    <p class="text-sm text-gray-300 drop-shadow-sm">
+                        Klik pada aplikasi untuk mengaksesnya
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="relative z-10 text-center py-4 mt-4">
+            <div class="text-gray-300 text-sm drop-shadow-sm">
+                <p>
+                    &copy; 2024 Dinas Perindustrian dan Perdagangan Kota Kupang.
+                    Semua hak dilindungi.
+                </p>
+            </div>
+        </footer>
+
+        <script>
+            // Animasi smooth untuk hover effects
+            document.addEventListener("DOMContentLoaded", function () {
+                const appCards = document.querySelectorAll(".app-card");
+
+                appCards.forEach((card) => {
+                    card.addEventListener("mouseenter", function () {
+                        this.style.transform = "translateY(-4px)";
+                        this.style.boxShadow =
+                            "0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1)";
+                    });
+
+                    card.addEventListener("mouseleave", function () {
+                        this.style.transform = "translateY(0)";
+                        this.style.boxShadow =
+                            "0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1)";
+                    });
+                });
+            });
+        </script>
+    </body>
+</html>

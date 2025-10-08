@@ -6,15 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class PerusahaanKbli extends Model
 {
-    protected $table = "perusahaan_kbli";
+    protected $table = "data_usaha";
     protected $fillable = [
-        'perusahaan_id',
+        'pelaku_usaha_id',
         'kbli_id'
     ];
 
-    public function perusahaan()
+    public function pelaku_usaha()
     {
-        return $this->belongsTo(Perusahaan::class);
+        return $this->belongsTo(PelakuUsaha::class);
     }
 
     public function kbli()

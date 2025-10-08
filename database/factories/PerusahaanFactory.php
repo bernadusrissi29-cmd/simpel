@@ -2,11 +2,11 @@
 
 namespace Database\Factories;
 
-use App\Models\Perusahaan;
+use App\Models\PelakuUsaha;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Perusahaan>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\PelakuUsaha>
  */
 class PerusahaanFactory extends Factory
 {
@@ -15,11 +15,11 @@ class PerusahaanFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    protected $model = Perusahaan::class;
+    protected $model = PelakuUsaha::class;
     public function definition(): array
     {
         return [
-            'nama_perusahaan'    => $this->faker->company,
+            'nama_pelaku_usaha'    => $this->faker->company,
             'alamat_usaha'       => $this->faker->address,
             'nib'                => strtoupper($this->faker->bothify('NIB-#######')),
             'tanggal_terbit_oss' => $this->faker->date(),

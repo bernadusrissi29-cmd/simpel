@@ -26,12 +26,19 @@
         <div class="mb-8">
             <div class="flex items-center justify-between">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Tambah Data Perusahaan</h1>
-                    <p class="text-gray-600 mt-2">Lengkapi data perusahaan dan KBLI yang terkait</p>
+                    <h1 class="text-3xl font-bold text-gray-900">Tambah Data Pelaku Usaha</h1>
+                    <p class="text-gray-600 mt-2">Lengkapi data pelaku_usaha dan KBLI yang terkait</p>
                 </div>
                 <a id="berandaBtn" href="/"
                     class="bg-gray-500 hidden hover:bg-gray-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
-                    <i class="fas fa-house"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-gray-100" viewBox="0 0 24 24"
+                        fill="#f0f0f0">
+                        <g fill="none" stroke="#f0f0f0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                            <path
+                                d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        </g>
+                    </svg>
                     Beranda
                 </a>
             </div>
@@ -47,7 +54,7 @@
                             class="w-10 h-10 bg-blue-500 text-white rounded-full flex items-center justify-center font-semibold">
                             1
                         </div>
-                        <span class="ml-2 text-sm font-medium text-blue-600">Data Perusahaan</span>
+                        <span class="ml-2 text-sm font-medium text-blue-600">Data Pelaku Usaha</span>
                     </div>
 
                     <!-- Connector -->
@@ -71,15 +78,15 @@
         <!-- Form Container -->
         <div class="bg-white rounded-lg shadow-lg">
             <form id="wizardForm">
-                <!-- Step 1: Data Perusahaan -->
+                <!-- Step 1: Data Pelaku Usaha -->
                 <div id="step1" class="p-8">
 
-                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Data Perusahaan</h2>
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Data Pelaku Usaha</h2>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="md:col-span-2">
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Nama Perusahaan *</label>
-                            <input type="text" id="nama_perusahaan" name="nama_perusahaan" required
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nama Pelaku Usaha *</label>
+                            <input type="text" id="nama_pelaku_usaha" name="nama_pelaku_usaha" required
                                 class="w-full px-4 py-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         </div>
 
@@ -91,13 +98,13 @@
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">NIB *</label>
-                            <input type="text" id="nib" name="nib" required
+                            <input type="number" id="nib" name="nib" required
                                 class="w-full px-4 py-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         </div>
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">No Telepon</label>
-                            <input type="text" id="no_telp" name="no_telp"
+                            <input type="number" id="no_telp" name="no_telp"
                                 class="w-full px-4 py-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         </div>
 
@@ -111,13 +118,19 @@
                     <div class="flex justify-between mt-8">
                         <a href="/"
                             class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
-                            <i class="fas fa-arrow-left"></i>
+                            <svg class="w-4 h-4 fill-gray-100" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                                <path class="fill-gray-100"
+                                    d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.751.751 0 0 1 1.042.018a.751.751 0 0 1 .018 1.042L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06Z" />
+                            </svg>
                             Kembali
                         </a>
                         <button type="button" id="nextStep1"
                             class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg flex items-center gap-2">
                             Selanjutnya
-                            <i class="fas fa-arrow-right"></i>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="#f0f0f0">
+                                <path fill="none" stroke="#f0f0f0" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2" d="M5 12h14m-6 6l6-6m-6-6l6 6" />
+                            </svg>
                         </button>
                     </div>
                 </div>
@@ -174,12 +187,19 @@
                     <div class="flex justify-between mt-8">
                         <button type="button" id="prevStep2"
                             class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg flex items-center gap-2">
-                            <i class="fas fa-arrow-left"></i>
+                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="#000000">
+                                <path fill="#000000"
+                                    d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.751.751 0 0 1 1.042.018a.751.751 0 0 1 .018 1.042L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06Z" />
+                            </svg>
                             Sebelumnya
                         </button>
                         <button type="submit" id="submitForm"
                             class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg flex items-center gap-2">
-                            <i class="fas fa-save"></i>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-gray-100" viewBox="0 0 24 24"
+                                fill="#f0f0f0">
+                                <path fill="#f0f0f0"
+                                    d="M21 7v12q0 .825-.588 1.413T19 21H5q-.825 0-1.413-.588T3 19V5q0-.825.588-1.413T5 3h12l4 4Zm-9 11q1.25 0 2.125-.875T15 15q0-1.25-.875-2.125T12 12q-1.25 0-2.125.875T9 15q0 1.25.875 2.125T12 18Zm-6-8h9V6H6v4Z" />
+                            </svg>
                             Simpan Data
                         </button>
                     </div>
@@ -199,7 +219,10 @@
     <!-- Notification -->
     <div id="notification" class="hidden fixed top-4 right-4 z-50">
         <div class="bg-green-500 text-white px-6 py-4 rounded-lg shadow-lg flex items-center gap-3">
-            <i class="fas fa-check-circle"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="#f00038">
+                <path fill="#f00038"
+                    d="M15.71 8.29a1 1 0 0 0-1.42 0L12 10.59l-2.29-2.3a1 1 0 0 0-1.42 1.42l2.3 2.29l-2.3 2.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0l2.29-2.3l2.29 2.3a1 1 0 0 0 1.42 0a1 1 0 0 0 0-1.42L13.41 12l2.3-2.29a1 1 0 0 0 0-1.42Zm3.36-3.36A10 10 0 1 0 4.93 19.07A10 10 0 1 0 19.07 4.93Zm-1.41 12.73A8 8 0 1 1 20 12a7.95 7.95 0 0 1-2.34 5.66Z" />
+            </svg>
             <span id="notificationMessage">Data berhasil disimpan!</span>
         </div>
     </div>
@@ -296,7 +319,10 @@
                 <span>${item}</span>
                 <button type="button" class="text-red-500 hover:text-red-700"
                     data-id="${item}">
-                    <i class="fas fa-times"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="#f00038">
+                        <path fill="#f00038"
+                            d="M15.71 8.29a1 1 0 0 0-1.42 0L12 10.59l-2.29-2.3a1 1 0 0 0-1.42 1.42l2.3 2.29l-2.3 2.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0l2.29-2.3l2.29 2.3a1 1 0 0 0 1.42 0a1 1 0 0 0 0-1.42L13.41 12l2.3-2.29a1 1 0 0 0 0-1.42Zm3.36-3.36A10 10 0 1 0 4.93 19.07A10 10 0 1 0 19.07 4.93Zm-1.41 12.73A8 8 0 1 1 20 12a7.95 7.95 0 0 1-2.34 5.66Z" />
+                    </svg>
                 </button>
             </div>
         `).join('');
@@ -333,14 +359,14 @@
             } else {
                 berandaBtn.classList.remove('hidden');
                 step1Indicator.className = 'w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center font-semibold';
-                step1Indicator.innerHTML = '<i class="fas fa-check"></i>';
+                step1Indicator.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="#f0f0f0"><path fill="#f0f0f0" d="M18.7 7.2c-.4-.4-1-.4-1.4 0l-7.5 7.5l-3.1-3.1c-.4-.4-1-.4-1.4 0c-.4.4-.4 1 0 1.4l3.8 3.8c.2.2.4.3.7.3c.3 0 .5-.1.7-.3l8.2-8.2c.4-.4.4-1 0-1.4z"/></svg>';
                 step2Indicator.className = 'w-10 h-10 bg-blue-500 text-white rounded-full flex items-center justify-center font-semibold';
                 connector.style.width = '100%';
             }
         }
 
         function validateStep1() {
-            const requiredFields = ['nama_perusahaan', 'alamat_usaha', 'nib', 'tanggal_terbit_oss'];
+            const requiredFields = ['nama_pelaku_usaha', 'alamat_usaha', 'nib', 'tanggal_terbit_oss'];
             let isValid = true;
 
             requiredFields.forEach(field => {
@@ -392,7 +418,7 @@
                     .map(checkbox => checkbox.value);
 
                 const formData = {
-                    nama_perusahaan: document.getElementById('nama_perusahaan').value.trim(),
+                    nama_pelaku_usaha: document.getElementById('nama_pelaku_usaha').value.trim(),
                     alamat_usaha: document.getElementById('alamat_usaha').value.trim(),
                     nib: document.getElementById('nib').value.trim(),
                     no_telp: document.getElementById('no_telp').value.trim(),
@@ -400,7 +426,7 @@
                     kbli_ids: kbliIds
                 };
 
-                const response = await fetch('/admin/perusahaan', {
+                const response = await fetch('/admin/pelaku-usaha', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -420,7 +446,7 @@
 
                 // Redirect after 2 seconds
                 setTimeout(() => {
-                    window.location.href = data.redirect || '/admin/perusahaan';
+                    window.location.href = "/admin/pelaku-usaha";
                 }, 2000);
 
             } catch (error) {

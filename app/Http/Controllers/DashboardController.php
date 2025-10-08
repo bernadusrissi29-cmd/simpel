@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Kbli;
 use App\Models\Category;
-use App\Models\Perusahaan;
+use App\Models\PelakuUsaha;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -13,20 +13,20 @@ class DashboardController extends Controller
     //
     public function index(Request $request)
     {
-        $totalPerusahaan = Perusahaan::count();
-        $perusahaanTahunIni = Perusahaan::whereYear('tanggal_terbit_oss', now()->year)->count();
+        $totalPerusahaan = PelakuUsaha::count();
+        $perusahaanTahunIni = PelakuUsaha::whereYear('tanggal_terbit_oss', now()->year)->count();
         $totalKbli = Kbli::count();
-        $perusahaanTop = Perusahaan::withCount('kblis')->orderByDesc('kblis_count')->limit(5)->get();
-        $kategoriTop = Category::select('kategori.nama', DB::raw('COUNT(perusahaan_kbli.id) as total'))
+        $perusahaanTop = PelakuUsaha::withCount('kblis')->orderByDesc('kblis_count')->limit(5)->get();
+        $kategoriTop = Category::select('kategori.nama', DB::raw('COUNT(data_usaha.id) as total'))
             ->leftJoin('kbli', function ($join) {
                 $join->on(DB::raw("LEFT(kbli.kode_kbli, 2)"), '=', 'kategori.kode_kategori');
             })
-            ->leftJoin('perusahaan_kbli', 'perusahaan_kbli.kbli_id', '=', 'kbli.id')
+            ->leftJoin('data_usaha', 'data_usaha.kbli_id', '=', 'kbli.id')
             ->groupBy('kategori.nama')
             ->orderByDesc('total')
             ->first();
 
-        $trend = Perusahaan::select(
+        $trend = PelakuUsaha::select(
             DB::raw('YEAR(tanggal_terbit_oss) as tahun'),
             DB::raw('COUNT(*) as total')
         )
@@ -38,12 +38,12 @@ class DashboardController extends Controller
         $trendLabels = $trend->pluck('tahun');
         $trendData = $trend->pluck('total');
 
-        // Distribusi perusahaan per kategori (untuk pie chart)
-        $distribusiKategori = Category::select('kategori.nama', DB::raw('COUNT(perusahaan_kbli.id) as total'))
+        // Distribusi pelaku_usaha per kategori (untuk pie chart)
+        $distribusiKategori = Category::select('kategori.nama', DB::raw('COUNT(data_usaha.id) as total'))
             ->leftJoin('kbli', function ($join) {
                 $join->on(DB::raw("LEFT(kbli.kode_kbli, 2)"), '=', 'kategori.kode_kategori');
             })
-            ->leftJoin('perusahaan_kbli', 'perusahaan_kbli.kbli_id', '=', 'kbli.id')
+            ->leftJoin('data_usaha', 'data_usaha.kbli_id', '=', 'kbli.id')
             ->groupBy('kategori.nama')
             ->orderByDesc('total')
             ->get();
@@ -52,20 +52,20 @@ class DashboardController extends Controller
         $kategoriData = $distribusiKategori->pluck('total');
 
         // Top 5 KBLI Terpopuler
-        // Ambil daftar tahun yang tersedia dari tabel perusahaan
-        $daftarTahun = Perusahaan::selectRaw('YEAR(tanggal_terbit_oss) as tahun')
+        // Ambil daftar tahun yang tersedia dari tabel pelaku_usaha
+        $daftarTahun = PelakuUsaha::selectRaw('YEAR(tanggal_terbit_oss) as tahun')
             ->distinct()
             ->orderBy('tahun', 'desc')
             ->pluck('tahun');
 
-        $query = Kbli::select('kode_kbli', 'judul_kbli', DB::raw('COUNT(perusahaan_kbli.id) as total'))
-            ->join('perusahaan_kbli', 'perusahaan_kbli.kbli_id', '=', 'kbli.id')
-            ->join('perusahaan', 'perusahaan.id', '=', 'perusahaan_kbli.perusahaan_id')
+        $query = Kbli::select('kode_kbli', 'judul_kbli', DB::raw('COUNT(data_usaha.id) as total'))
+            ->join('data_usaha', 'data_usaha.kbli_id', '=', 'kbli.id')
+            ->join('pelaku_usaha', 'pelaku_usaha.id', '=', 'data_usaha.pelaku_usaha_id')
             ->groupBy('kode_kbli', 'judul_kbli');
 
         // Filter jika tahun dipilih
         if ($request->filled('tahun')) {
-            $query->whereYear('perusahaan.tanggal_terbit_oss', $request->tahun);
+            $query->whereYear('pelaku_usaha.tanggal_terbit_oss', $request->tahun);
         }
 
         $topKbli = $query->orderByDesc('total')->limit(5)->get();
@@ -75,12 +75,12 @@ class DashboardController extends Controller
         $topKbliData = $topKbli->pluck('total');
         $stats = [
             [
-                'label' => 'Total Perusahaan',
+                'label' => 'Total Pelaku Usaha',
                 'value' => number_format($totalPerusahaan),
                 'color' => 'text-blue-600',
             ],
             [
-                'label' => 'Perusahaan Tahun Ini',
+                'label' => 'Pelaku Usaha Tahun Ini',
                 'value' => number_format($perusahaanTahunIni),
                 'color' => 'text-green-600',
             ],

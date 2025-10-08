@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Kbli;
 use App\Models\Category;
-use App\Models\Perusahaan;
+use App\Models\PelakuUsaha;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -19,11 +19,11 @@ class KbliController extends Controller
     {
         // Hanya untuk menampilkan halaman index
         $totalKbli = Kbli::count();
-        $kategoriTop = Category::select('kategori.nama', DB::raw('COUNT(perusahaan_kbli.id) as total'))
+        $kategoriTop = Category::select('kategori.nama', DB::raw('COUNT(data_usaha.id) as total'))
             ->leftJoin('kbli', function ($join) {
                 $join->on(DB::raw("LEFT(kbli.kode_kbli, 2)"), '=', 'kategori.kode_kategori');
             })
-            ->leftJoin('perusahaan_kbli', 'perusahaan_kbli.kbli_id', '=', 'kbli.id')
+            ->leftJoin('data_usaha', 'data_usaha.kbli_id', '=', 'kbli.id')
             ->groupBy('kategori.nama')
             ->orderByDesc('total')
             ->first();
@@ -76,7 +76,6 @@ class KbliController extends Controller
                     }
                 });
             }
-
 
             // Sorting
             $allowedSorts = [

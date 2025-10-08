@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Kbli;
-use App\Models\Perusahaan;
+use App\Models\PelakuUsaha;
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
@@ -16,10 +16,10 @@ class PerusahaanSeeder extends Seeder
     {
         $kbli = Kbli::all("id");
 
-        // Generate 5 perusahaan
-        Perusahaan::factory(100)->create()->each(function ($perusahaan) use ($kbli) {
-            // Random ambil 2-4 KBLI untuk tiap perusahaan
-            $perusahaan->kblis()->attach(
+        // Generate 5 pelaku_usaha
+        PelakuUsaha::factory(100)->create()->each(function ($pelaku_usaha) use ($kbli) {
+            // Random ambil 2-4 KBLI untuk tiap pelaku_usaha
+            $pelaku_usaha->kblis()->attach(
                 $kbli->random(rand(2, 4))->pluck('id')->toArray()
             );
         });

@@ -40,9 +40,14 @@
                 <!-- Search -->
                 <div class="flex-1 min-w-64">
                     <div class="relative">
-                        <input type="text" id="searchInput" placeholder="Cari perusahaan..."
+                        <input type="text" id="searchInput" placeholder="Cari kode kbli, judul kbli..."
                             class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <svg class="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                            aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                            viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                                d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+                        </svg>
                     </div>
                 </div>
 
@@ -95,7 +100,12 @@
                 <div class="flex gap-2">
                     <button id="addBtn"
                         class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
-                        <i class="fas fa-plus"></i> Tambah
+                        <svg class="w-4 h-4 text-gray-100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M5 12h14m-7 7V5" />
+                        </svg>
+                        Tambah
                     </button>
                     <x-export-excel-btn />
                     <x-export-pdf-btn />
@@ -118,14 +128,24 @@
                                 <button class="flex items-center gap-1 hover:text-gray-700"
                                     onclick="sortData('kode_kbli')">
                                     <span class="column-header" data-column="kode_kbli">Kode KBLI</span>
-                                    <i class="fas fa-sort text-gray-400"></i>
+                                    <svg class="w-3 h-3 text-gray-500" aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"
+                                        viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
                                 </button>
                             </th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                 <button class="flex items-center gap-1 hover:text-gray-700"
                                     onclick="sortData('judul_kbli')">
                                     <span class="column-header" data-column="judul_kbli">Judul KBLI</span>
-                                    <i class="fas fa-sort text-gray-400"></i>
+                                    <svg class="w-3 h-3 text-gray-500" aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"
+                                        viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
                                 </button>
                             </th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -147,7 +167,11 @@
 
             <!-- Empty State -->
             <div id="emptyState" class="hidden text-center py-8">
-                <i class="fas fa-inbox text-gray-400 text-4xl mb-4"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 mb-4 fill-gray-400" viewBox="0 0 26 26"
+                    fill="#f0f0f0">
+                    <path fill="#f0f0f0"
+                        d="M5.406 3c-1.3 0-2.396.87-2.843 2.063v.03l-2.5 7.595l-.063.156V19c0 2.2 1.8 4 4 4h18c2.2 0 4-1.8 4-4v-6.156l-.063-.156l-2.593-7.626C22.922 3.938 21.844 3 20.5 3H5.406zm0 2H20.5c.456 0 .79.275.969.75l2.5 7.25H16c0 1.7-1.3 3-3 3s-3-1.3-3-3H2.031l2.406-7.25c.153-.407.67-.75.97-.75z" />
+                </svg>
                 <p class="text-gray-500">Tidak ada data ditemukan</p>
             </div>
         </div>
@@ -173,7 +197,10 @@
             <div class="flex justify-between items-center mb-4">
                 <h3 id="modalTitle" class="text-lg font-semibold">Tambah Data KBLI</h3>
                 <button id="closeModal" class="text-gray-400 hover:text-gray-600">
-                    <i class="fas fa-times"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="#f00038">
+                        <path fill="#f00038"
+                            d="M15.71 8.29a1 1 0 0 0-1.42 0L12 10.59l-2.29-2.3a1 1 0 0 0-1.42 1.42l2.3 2.29l-2.3 2.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0l2.29-2.3l2.29 2.3a1 1 0 0 0 1.42 0a1 1 0 0 0 0-1.42L13.41 12l2.3-2.29a1 1 0 0 0 0-1.42Zm3.36-3.36A10 10 0 1 0 4.93 19.07A10 10 0 1 0 19.07 4.93Zm-1.41 12.73A8 8 0 1 1 20 12a7.95 7.95 0 0 1-2.34 5.66Z" />
+                    </svg>
                 </button>
             </div>
 
@@ -341,25 +368,25 @@
             }
         }
 
-        // load perusahaan
+        // load pelaku_usaha
         // async function loadPerusahaanOptions() {
         //     try {
         //         const response = await fetch('/admin/kbli/options');
-        //         if (!response.ok) throw new Error('Gagal mengambil data perusahaan');
+        //         if (!response.ok) throw new Error('Gagal mengambil data pelaku_usaha');
 
         //         const perusahaanList = await response.json();
 
-        //         const select = document.getElementById('perusahaan_id');
-        //         select.innerHTML = '<option value="" disabled selected>Pilih perusahaan</option>' +
+        //         const select = document.getElementById('pelaku_usaha_id');
+        //         select.innerHTML = '<option value="" disabled selected>Pilih pelaku_usaha</option>' +
         //             perusahaanList.map(p => `
-        //         <option value="${p.id}">${p.nama_perusahaan}</option>
+        //         <option value="${p.id}">${p.nama_pelaku_usaha}</option>
         //     `).join('');
 
         //         initSlimSelect();
 
         //     } catch (error) {
-        //         console.error('Gagal load perusahaan:', error);
-        //         showNotification('Gagal load perusahaan', 'error');
+        //         console.error('Gagal load pelaku_usaha:', error);
+        //         showNotification('Gagal load pelaku_usaha', 'error');
         //     }
         // }
 
@@ -387,10 +414,15 @@
                                                                                                                                                                                                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                                                                                                                                                                                         <div class="flex gap-2">
                                                                                                                                                                                                             <button onclick="editItem(${item.id})" class="text-indigo-600 hover:text-indigo-900">
-                                                                                                                                                                                                                <i class="fas fa-edit"></i>
+                                                                                                                                                                                                               <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"/>
+        <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3l8.385-8.415zM16 5l3 3"/>
+    </g>
+</svg>
                                                                                                                                                                                                             </button>
                                                                                                                                                                                                             <button onclick="deleteItem(${item.id})" class="text-red-600 hover:text-red-900">
-                                                                                                                                                                                                                <i class="fas fa-trash"></i>
+                                                                                                                                                                                                                <svg class="w-5 h-5 fill-red-600 hover:fill-red-900" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path class="fill-red-600 hover:fill-red-900" fill-rule="evenodd" d="m1.982 5.073l1.025 10.266c0 .366.307.661.684.661h7.58a.673.673 0 0 0 .684-.661L12.98 5.073H1.982zm6.051 8.995H6.961V6.989h1.072v7.079zm2 0H8.961l1-7.079h1.072l-1 7.079zm-4 0H4.961l-1-7.079h1.072l1 7.079zm7.042-11.963H9.937V.709C9.937.317 9.481 0 9.081 0H5.986c-.4 0-.955.225-.955.615v1.396l-3.145.094a.717.717 0 0 0-.727.708v1.155H13.8V2.813a.715.715 0 0 0-.725-.708zM5.947 1.44c0-.312.351-.565.783-.565h1.564c.432 0 .782.254.782.565v.665h-3.13V1.44h.001z"/></svg>
                                                                                                                                                                                                             </button>
                                                                                                                                                                                                         </div>
                                                                                                                                                                                                     </td>

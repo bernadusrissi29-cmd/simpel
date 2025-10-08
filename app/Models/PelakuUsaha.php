@@ -7,11 +7,11 @@ use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Perusahaan extends Model
+class PelakuUsaha extends Model
 {
     use HasFactory;
-    protected $table = 'perusahaan';
-    protected $fillable = ['nama_perusahaan', 'alamat_usaha', 'nib', 'tanggal_terbit_oss', 'no_telp'];
+    protected $table = 'pelaku_usaha';
+    protected $fillable = ['nama_pelaku_usaha', 'alamat_usaha', 'nib', 'tanggal_terbit_oss', 'no_telp'];
     protected $casts = [
         'tanggal_terbit_oss' => 'date'
     ];
@@ -20,14 +20,14 @@ class Perusahaan extends Model
     {
         return $this->belongsToMany(
             Kbli::class,
-            'perusahaan_kbli',
-            'perusahaan_id',
+            'data_usaha',
+            'pelaku_usaha_id',
             'kbli_id'
         );
     }
 
     public function perusahaanKbli()
     {
-        return $this->hasMany(Perusahaan::class);
+        return $this->hasMany(PelakuUsaha::class);
     }
 }

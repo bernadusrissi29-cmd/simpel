@@ -17,7 +17,7 @@ class KbliImport implements ToModel, WithHeadingRow, WithBatchInserts, WithChunk
      */
     public function model(array $row)
     {
-        // Cari perusahaan berdasarkan NIB, alamat usaha dan tanggal terbit oss
+        // Cari pelaku_usaha berdasarkan NIB, alamat usaha dan tanggal terbit oss
         $kbli = Kbli::firstOrCreate(
             [
                 'kode_kbli' => $row['kode_kbli'],

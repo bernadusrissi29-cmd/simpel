@@ -23,7 +23,7 @@
     <div class="container font-tiktoksans mx-auto px-4 py-8">
         <!-- Header -->
         <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
-            <h1 class="text-2xl font-bold text-gray-800 mb-2">Data Perusahaan</h1>
+            <h1 class="text-2xl font-bold text-gray-800 mb-2">Data Pelaku Usahaha</h1>
             <p class="text-gray-600">Dinas Perindustrian dan Perdagangan Kota Kupang</p>
         </div>
 
@@ -31,7 +31,7 @@
         <div class="bg-white rounded-lg shadow-sm w-full p-6 mb-6">
             <div class="grid grid-cols-3 gap-4 w-full">
                 <div class="rounded-lg basis-1/4 bg-white p-4 shadow">
-                    <h3 class="text-sm font-medium text-gray-500">Total Perusahaan</h3>
+                    <h3 class="text-sm font-medium text-gray-500">Total Pelaku Usahahaha</h3>
                     <p class="text-2xl font-bold text-blue-600">{{ number_format($totalPerusahaan) }}</p>
                 </div>
                 <div class="rounded-lg basis-1/4 bg-white p-4 shadow">
@@ -41,7 +41,7 @@
                     </p>
                 </div>
                 <div class="rounded-lg basis-1/4 bg-white p-4 shadow">
-                    <h3 class="text-sm font-medium text-gray-500">Perusahaan Tahun Ini</h3>
+                    <h3 class="text-sm font-medium text-gray-500">Pelaku Usahahaha ha Tahun Ini</h3>
                     <p class="text-2xl font-bold text-indigo-600">{{ $perusahaanTahunIni }}</p>
                 </div>
             </div>
@@ -54,7 +54,7 @@
                 <!-- Search -->
                 <div class="flex-1 min-w-64">
                     <div class="relative">
-                        <input type="text" id="searchInput" placeholder="Cari perusahaan..."
+                        <input type="text" id="searchInput" placeholder="Cari pelaku_usaha..."
                             class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
                     </div>
@@ -116,8 +116,8 @@
         <div id="columnTogglePanel" class="hidden bg-white rounded-lg shadow-sm p-4 mb-6">
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
                 <label class="flex items-center">
-                    <input type="checkbox" class="column-toggle mr-2" data-column="nama_perusahaan" checked>
-                    <span class="text-sm">Nama Perusahaan</span>
+                    <input type="checkbox" class="column-toggle mr-2" data-column="nama_pelaku_usaha" checked>
+                    <span class="text-sm">Nama Pelaku Usahahahahahaha</span>
                 </label>
                 <label class="flex items-center">
                     <input type="checkbox" class="column-toggle mr-2" data-column="alamat_usaha" checked>
@@ -155,28 +155,29 @@
                             </th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                 <button class="flex items-center gap-1 hover:text-gray-700"
-                                    onclick="sortData('perusahaan.nama_perusahaan')">
-                                    <span class="column-header" data-column="nama_perusahaan">Nama Perusahaan</span>
+                                    onclick="sortData('pelaku_usaha.nama_pelaku_usaha')">
+                                    <span class="column-header" data-column="nama_pelaku_usaha">Nama Pelaku Usaha
+                                        Usahahaha</span>
                                     <i class="fas fa-sort text-gray-400"></i>
                                 </button>
                             </th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                 <button class="flex items-center gap-1 hover:text-gray-700"
-                                    onclick="sortData('perusahaan.alamat_usaha')">
+                                    onclick="sortData('pelaku_usaha.alamat_usaha')">
                                     <span class="column-header" data-column="alamat_usaha">Alamat Usaha</span>
                                     <i class="fas fa-sort text-gray-400"></i>
                                 </button>
                             </th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                 <button class="flex items-center gap-1 hover:text-gray-700"
-                                    onclick="sortData('perusahaan.nib')">
+                                    onclick="sortData('pelaku_usaha.nib')">
                                     <span class="column-header" data-column="nib">NIB</span>
                                     <i class="fas fa-sort text-gray-400"></i>
                                 </button>
                             </th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                 <button class="flex items-center gap-1 hover:text-gray-700"
-                                    onclick="sortData('perusahaan.no_telp')">
+                                    onclick="sortData('pelaku_usaha.no_telp')">
                                     <span class="column-header" data-column="no_telp">No Telepon</span>
                                     <i class="fas fa-sort text-gray-400"></i>
                                 </button>
@@ -190,7 +191,7 @@
                             </th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                 <button class="flex items-center gap-1 hover:text-gray-700"
-                                    onclick="sortData('perusahaan.tanggal_terbit_oss')">
+                                    onclick="sortData('pelaku_usaha.tanggal_terbit_oss')">
                                     <span class="column-header" data-column="tanggal_terbit_oss">Tanggal Terbit
                                         OSS</span>
                                     <i class="fas fa-sort text-gray-400"></i>
@@ -238,8 +239,8 @@
     <!-- Modal for Add/Edit -->
     <div id="formModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
         <div class="bg-white rounded-lg p-6 w-full max-w-md max-h-[90vh] mx-4 overflow-hidden overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
-                <h3 id="modalTitle" class="text-lg font-semibold">Tambah Data Perusahaan</h3>
+            <div class="flex justify-between items-center mb-4">Pelaku Usaha
+                <h3 id="modalTitle" class="text-lg font-semibold">Tambah Data Pelaku Usaha</h3>
                 <button id="closeModal" class="text-gray-400 hover:text-gray-600">
                     <i class="fas fa-times"></i>
                 </button>
@@ -248,8 +249,8 @@
             <form id="perusahaanForm" class="overflow-scroll">
                 <div class="space-y-3">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Nama Perusahaan</label>
-                        <input type="text" id="nama_perusahaan" name="nama_perusahaan" required
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nama Pelaku Usaha</label>
+                        <input type="text" id="nama_pelaku_usaha" name="nama_pelaku_usaha" required
                             class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                     </div>
 
@@ -303,7 +304,7 @@
     <div id="viewModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
         <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-semibold">Detail Perusahaan</h3>
+                <h3 class="text-lg font-semibold">Detail Pelaku Usaha</h3>
                 <button id="closeViewModal" class="text-gray-400 hover:text-gray-600">
                     <i class="fas fa-times"></i>
                 </button>
@@ -325,7 +326,7 @@
     <script>
         // Global variables
         let currentPage = 1;
-        let currentSort = 'perusahaan.nama_perusahaan';
+        let currentSort = 'pelaku_usaha.nama_pelaku_usaha';
         let currentSortDirection = 'asc';
         let currentSearch = '';
         let currentFilter = '';
@@ -412,7 +413,7 @@
                     years: selectedYears.join(',')
                 });
 
-                const response = await fetch(`/admin/perusahaan/data?${params}`);
+                const response = await fetch(`/admin/pelaku_usaha/data?${params}`);
                 const data = await response.json();
 
                 renderTable(data.data);
@@ -442,8 +443,8 @@
             tbody.innerHTML = data.map((item, index) => `
                                                                                                                                                                                                 <tr class="hover:bg-gray-50 font-opensans">
                                                                                                                                                                                                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${startNumber + index + 1}</td>
-                                                                                                                                                                                                    <td class="px-6 py-4 whitespace-nowrap column-data" data-column="nama_perusahaan">
-                                                                                                                                                                                                        <div class="text-sm font-medium text-gray-900">${item.nama_perusahaan}</div>
+                                                                                                                                                                                                    <td class="px-6 py-4 whitespace-nowrap column-data" data-column="nama_pelaku_usaha">
+                                                                                                                                                                                                        <div class="text-sm font-medium text-gray-900">${item.nama_pelaku_usaha}</div>
                                                                                                                                                                                                     </td>
                                                                                                                                                                                                     <td class="px-6 py-4 column-data" data-column="alamat_usaha">
                                                                                                                                                                                                         <div class="text-sm text-gray-900 max-w-xs truncate" title="${item.alamat_usaha}">${item.alamat_usaha}</div>
@@ -519,7 +520,7 @@
         // load years data
         async function loadYearOptions() {
             try {
-                const response = await fetch('/admin/perusahaan/years');
+                const response = await fetch('/admin/pelaku_usaha/years');
                 const years = await response.json();
 
                 const container = document.getElementById('yearOptions');
@@ -568,7 +569,7 @@
         // Show add modal
         function showAddModal() {
             editingId = null;
-            document.getElementById('modalTitle').textContent = 'Tambah Data Perusahaan';
+            document.getElementById('modalTitle').textContent = 'Tambah Data Pelaku Usaha';
             document.getElementById('perusahaanForm').reset();
             document.getElementById('formModal').classList.remove('hidden');
         }
@@ -576,14 +577,14 @@
         // Edit item
         async function editItem(id) {
             try {
-                const response = await fetch(`/admin/perusahaan/${id}`);
+                const response = await fetch(`/admin/pelaku_usaha/${id}`);
                 const data = await response.json();
 
                 editingId = id;
-                document.getElementById('modalTitle').textContent = 'Edit Data Perusahaan';
+                document.getElementById('modalTitle').textContent = 'Edit Data Pelaku Usaha';
 
                 // Fill form
-                document.getElementById('nama_perusahaan').value = data.nama_perusahaan;
+                document.getElementById('nama_pelaku_usaha').value = data.nama_pelaku_usaha;
                 document.getElementById('alamat_usaha').value = data.alamat_usaha;
                 document.getElementById('nib').value = data.nib;
                 document.getElementById('no_telp').value = data.no_telp || '';
@@ -603,15 +604,15 @@
         // View item
         async function viewItem(id) {
             try {
-                const response = await fetch(`/admin/perusahaan/${id}`);
+                const response = await fetch(`/admin/pelaku_usaha/${id}`);
                 const data = await response.json();
 
                 const content = document.getElementById('viewContent');
                 content.innerHTML = `
                                                                                                                                                                                                     <div class="space-y-3">
                                                                                                                                                                                                         <div>
-                                                                                                                                                                                                            <label class="block text-sm font-semibold text-gray-800">Nama Perusahaan</label>
-                                                                                                                                                                                                            <p class="text-sm text-gray-700">${data.nama_perusahaan}</p>
+                                                                                                                                                                                                            <label class="block text-sm font-semibold text-gray-800">Nama Pelaku Usaha</label>
+                                                                                                                                                                                                            <p class="text-sm text-gray-700">${data.nama_pelaku_usaha}</p>
                                                                                                                                                                                                         </div>
                                                                                                                                                                                                         <div>
                                                                                                                                                                                                             <label class="block text-sm font-semibold text-gray-800">Alamat Usaha</label>
@@ -649,7 +650,7 @@
             if (!confirm('Yakin ingin menghapus data ini?')) return;
 
             try {
-                const response = await fetch(`/admin/perusahaan/${id}`, {
+                const response = await fetch(`/admin/pelaku_usaha/${id}`, {
                     method: 'DELETE',
                     headers: {
                         'X-CSRF-TOKEN': csrfToken
@@ -679,7 +680,7 @@
             const data = Object.fromEntries(formData);
 
             try {
-                const url = editingId ? `/admin/perusahaan/${editingId}` : '/admin/perusahaan';
+                const url = editingId ? `/admin/pelaku_usaha/${editingId}` : '/admin/pelaku_usaha';
                 const method = editingId ? 'PUT' : 'POST';
 
                 const response = await fetch(url, {
@@ -726,7 +727,7 @@
                 filter_kbli: currentFilter
             });
 
-            window.location.href = `/admin/perusahaan/export/excel?${params}`;
+            window.location.href = `/admin/pelaku_usaha/export/excel?${params}`;
         }
 
         // Export PDF
@@ -738,7 +739,7 @@
                 sort_direction: currentSortDirection,
             });
 
-            window.location.href = `/admin/perusahaan/export/pdf?${params}`;
+            window.location.href = `/admin/pelaku_usaha/export/pdf?${params}`;
         }
 
         // Show notification

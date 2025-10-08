@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Data Perusahaan - Dinas Perindustrian dan Perdagangan Kota Kupang</title>
+    <title>Data Pelaku Usaha - Dinas Perindustrian dan Perdagangan Kota Kupang</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -97,10 +97,10 @@
     <div class="kop-surat-container">
         <div class="kop-surat">
             <table style="
-                        width: 90%;
-                        border-collapse: collapse;
-                        margin: 0 auto;
-                    ">
+                                                                                            width: 90%;
+                                                                                            border-collapse: collapse;
+                                                                                            margin: 0 auto;
+                                                                                        ">
                 <tr>
                     <td style="width: 20%; text-align: right">
                         <img src="{{ public_path('logo.png') }}" alt="Logo" style="width: 175px" />
@@ -124,10 +124,11 @@
     </div>
 
     <div class="info" style="margin: 0 6px">
-        <p> <span><strong>Total Perusahaan:</strong>
-                {{ $total_perusahaan}} </span> <span style="margin: 0 8px;"><strong>Total Data:</strong>
-                {{ count($data) }} KBLI</span></p>
-
+        <p> <span><strong>Total Data: </strong> {{count($data)}}</span>
+            <span style="margin: 0 8px;">
+                <strong>Total Pelaku Usaha: </strong>
+                {{ $total_perusahaan}} </span>
+        </p>
     </div>
 
     @if(count($data) > 0)
@@ -135,11 +136,11 @@
             <thead>
                 <tr>
                     <th style="width: 2%;">No</th>
-                    <th style="width: 22%;">Nama Perusahaan</th>
+                    <th style="width: 22%;">Nama Pelaku Usaha</th>
                     <th style="width: 22%;">Alamat</th>
                     <th style="width: 8%;">NIB</th>
                     <th style="width: 8%;">No. Telepon</th>
-                    <th style="width: 22%;">Judul KBLI</th>
+                    <th style="width: 22%;">KBLI</th>
                     <th style="width: 8%;">Tanggal Terbit OSS</th>
                 </tr>
             </thead>
@@ -147,11 +148,11 @@
                 @foreach($data as $index => $item)
                     <tr>
                         <td style="text-align: center;">{{ $index + 1 }}</td>
-                        <td>{{ $item->nama_perusahaan }}</td>
+                        <td>{{ $item->nama_pelaku_usaha }}</td>
                         <td>{{ $item->alamat_usaha }}</td>
                         <td>{{ $item->nib }}</td>
                         <td>{{ $item->no_telp }}</td>
-                        <td>{{ $item->judul_kbli }}</td>
+                        <td>{{ $item->kode_kbli . '-' . $item->judul_kbli }}</td>
                         <td>{{ date('d-m-Y', strtotime($item->tanggal_terbit_oss)) }}</td>
                     </tr>
                 @endforeach

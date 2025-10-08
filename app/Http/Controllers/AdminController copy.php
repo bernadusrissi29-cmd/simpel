@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Perusahaan;
+use App\Models\PelakuUsaha;
 use App\Models\Kbli;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -16,16 +16,16 @@ class AdminController extends Controller
     public function index()
     {
 
-        // $perusahaanUnik = DB::table('perusahaan')
-        //     ->select(DB::raw('LOWER(TRIM(nama_perusahaan)) as nama_normal'))
+        // $perusahaanUnik = DB::table('pelaku_usaha')
+        //     ->select(DB::raw('LOWER(TRIM(nama_pelaku_usaha)) as nama_normal'))
         //     ->distinct()
         //     ->get();
 
         // $totalPerusahaan = $perusahaanUnik->count();
-        $totalPerusahaan = Perusahaan::count();
+        $totalPerusahaan = PelakuUsaha::count();
         $kbliTerdaftar = Kbli::count();
-        $perusahaanTahunIni = Perusahaan::whereYear('tanggal_terbit_oss', '2025')->count();
-        return view('admin.perusahaan.index', [
+        $perusahaanTahunIni = PelakuUsaha::whereYear('tanggal_terbit_oss', '2025')->count();
+        return view('admin.pelaku_usaha.index', [
             'totalPerusahaan' => $totalPerusahaan,
             'kbliTerdaftar' => $kbliTerdaftar,
             'perusahaanTahunIni' => $perusahaanTahunIni
@@ -35,15 +35,15 @@ class AdminController extends Controller
     public function getData(Request $request)
     {
         try {
-            $query = DB::table('perusahaan')
-                ->leftJoin('kbli', 'perusahaan.id', '=', 'kbli.id_perusahaan')
+            $query = DB::table('pelaku_usaha')
+                ->leftJoin('kbli', 'pelaku_usaha.id', '=', 'kbli.id_perusahaan')
                 ->select(
-                    'perusahaan.id',
-                    'perusahaan.nama_perusahaan',
-                    'perusahaan.alamat_usaha',
-                    'perusahaan.nib',
-                    'perusahaan.no_telp',
-                    'perusahaan.tanggal_terbit_oss',
+                    'pelaku_usaha.id',
+                    'pelaku_usaha.nama_pelaku_usaha',
+                    'pelaku_usaha.alamat_usaha',
+                    'pelaku_usaha.nib',
+                    'pelaku_usaha.no_telp',
+                    'pelaku_usaha.tanggal_terbit_oss',
                     'kbli.judul_kbli',
                 );
 
@@ -51,10 +51,10 @@ class AdminController extends Controller
             if ($request->has('search') && !empty($request->search)) {
                 $search = $request->search;
                 $query->where(function ($q) use ($search) {
-                    $q->where('perusahaan.nama_perusahaan', 'LIKE', "%{$search}%")
-                        ->orWhere('perusahaan.alamat_usaha', 'LIKE', "%{$search}%")
-                        ->orWhere('perusahaan.nib', 'LIKE', "%{$search}%")
-                        ->orWhere('perusahaan.tanggal_terbit_oss', 'LIKE', "%{$search}%")
+                    $q->where('pelaku_usaha.nama_pelaku_usaha', 'LIKE', "%{$search}%")
+                        ->orWhere('pelaku_usaha.alamat_usaha', 'LIKE', "%{$search}%")
+                        ->orWhere('pelaku_usaha.nib', 'LIKE', "%{$search}%")
+                        ->orWhere('pelaku_usaha.tanggal_terbit_oss', 'LIKE', "%{$search}%")
                         ->orWhere('kbli.judul_kbli', 'LIKE', "%{$search}%");
                 });
             }
@@ -62,20 +62,20 @@ class AdminController extends Controller
             // filter by years
             if ($request->has('years') && !empty($request->years)) {
                 $years = explode(',', $request->years);
-                $query->whereIn(DB::raw('YEAR(perusahaan.tanggal_terbit_oss)'), $years);
+                $query->whereIn(DB::raw('YEAR(pelaku_usaha.tanggal_terbit_oss)'), $years);
             }
 
             // Sorting
             $allowedSorts = [
-                'perusahaan.nama_perusahaan',
-                'perusahaan.alamat_usaha',
-                'perusahaan.nib',
-                'perusahaan.no_telp',
-                'perusahaan.tanggal_terbit_oss',
+                'pelaku_usaha.nama_pelaku_usaha',
+                'pelaku_usaha.alamat_usaha',
+                'pelaku_usaha.nib',
+                'pelaku_usaha.no_telp',
+                'pelaku_usaha.tanggal_terbit_oss',
                 'kbli.judul_kbli'
             ];
 
-            $sortBy = $request->get('sort_by', 'perusahaan.nama_perusahaan');
+            $sortBy = $request->get('sort_by', 'pelaku_usaha.nama_pelaku_usaha');
             $sortDirection = $request->get('sort_direction', 'asc');
 
             if (in_array($sortBy, $allowedSorts) && in_array($sortDirection, ['asc', 'desc'])) {
@@ -97,17 +97,17 @@ class AdminController extends Controller
 
     public function options()
     {
-        $perusahaan = Perusahaan::select('id', 'nama_perusahaan')->get();
-        return response()->json($perusahaan);
+        $pelaku_usaha = PelakuUsaha::select('id', 'nama_pelaku_usaha')->get();
+        return response()->json($pelaku_usaha);
     }
 
     public function searchPerusahaan(Request $request)
     {
         $query = $request->get('q', '');
 
-        $results = Perusahaan::select('id', 'nama_perusahaan')
-            ->where('nama_perusahaan', 'like', "%$query%")
-            ->orderBy('nama_perusahaan')
+        $results = PelakuUsaha::select('id', 'nama_pelaku_usaha')
+            ->where('nama_pelaku_usaha', 'like', "%$query%")
+            ->orderBy('nama_pelaku_usaha')
             ->limit(20)
             ->get();
 
@@ -119,8 +119,8 @@ class AdminController extends Controller
     public function show($id)
     {
         try {
-            $perusahaan = Perusahaan::with('kbli')->findOrFail($id);
-            return response()->json($perusahaan);
+            $pelaku_usaha = PelakuUsaha::with('kbli')->findOrFail($id);
+            return response()->json($pelaku_usaha);
         } catch (\Exception $e) {
             Log::error('Error in show: ' . $e->getMessage());
             return response()->json(['error' => 'Data tidak ditemukan'], 404);
@@ -130,16 +130,16 @@ class AdminController extends Controller
 
     public function create()
     {
-        return view('admin.perusahaan.create');
+        return view('admin.pelaku_usaha.create');
     }
 
     public function store(Request $request)
     {
         try {
             $request->validate([
-                'nama_perusahaan' => 'required|string|max:255',
+                'nama_pelaku_usaha' => 'required|string|max:255',
                 'alamat_usaha' => 'required|string|max:1000',
-                'nib' => 'required|string|max:50|unique:perusahaan,nib',
+                'nib' => 'required|string|max:50|unique:pelaku_usaha,nib',
                 'no_telp' => 'nullable|string|max:20',
                 'tanggal_terbit_oss' => 'required|date',
                 'kbli_data' => 'required|string'
@@ -156,9 +156,9 @@ class AdminController extends Controller
             }
 
             DB::transaction(function () use ($request, $kbliData) {
-                // Create perusahaan
-                $perusahaan = Perusahaan::create([
-                    'nama_perusahaan' => $request->nama_perusahaan,
+                // Create pelaku_usaha
+                $pelaku_usaha = PelakuUsaha::create([
+                    'nama_pelaku_usaha' => $request->nama_pelaku_usaha,
                     'alamat_usaha' => $request->alamat_usaha,
                     'nib' => $request->nib,
                     'no_telp' => $request->no_telp,
@@ -169,7 +169,7 @@ class AdminController extends Controller
                 foreach ($kbliData as $judulKbli) {
                     if (!empty(trim($judulKbli))) {
                         Kbli::create([
-                            'id_perusahaan' => $perusahaan->id,
+                            'id_perusahaan' => $pelaku_usaha->id,
                             'judul_kbli' => trim($judulKbli),
                         ]);
                     }
@@ -178,7 +178,7 @@ class AdminController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Data perusahaan berhasil ditambahkan'
+                'message' => 'Data pelaku_usaha berhasil ditambahkan'
             ]);
         } catch (ValidationException $e) {
             return response()->json([
@@ -196,25 +196,25 @@ class AdminController extends Controller
 
     public function edit($id)
     {
-        return view('admin.perusahaan.edit', compact('id'));
+        return view('admin.pelaku_usaha.edit', compact('id'));
     }
 
     public function update(Request $request, $id)
     {
         try {
             $request->validate([
-                'nama_perusahaan' => 'required|string|max:255',
+                'nama_pelaku_usaha' => 'required|string|max:255',
                 'alamat_usaha' => 'required|string|max:1000',
-                'nib' => 'required|string|max:50|unique:perusahaan,nib,' . $id,
+                'nib' => 'required|string|max:50|unique:pelaku_usaha,nib,' . $id,
                 'no_telp' => 'nullable|string|max:20',
                 'judul_kbli' => 'required|string|max:500',
                 'tanggal_terbit_oss' => 'required|date'
             ]);
 
             DB::transaction(function () use ($request, $id) {
-                $perusahaan = Perusahaan::findOrFail($id);
-                $perusahaan->update([
-                    'nama_perusahaan' => $request->nama_perusahaan,
+                $pelaku_usaha = PelakuUsaha::findOrFail($id);
+                $pelaku_usaha->update([
+                    'nama_pelaku_usaha' => $request->nama_pelaku_usaha,
                     'alamat_usaha' => $request->alamat_usaha,
                     'nib' => $request->nib,
                     'no_telp' => $request->no_telp,
@@ -247,13 +247,13 @@ class AdminController extends Controller
     public function destroy($id)
     {
         try {
-            $perusahaan = Perusahaan::findOrFail($id);
+            $pelaku_usaha = PelakuUsaha::findOrFail($id);
 
-            DB::transaction(function () use ($perusahaan) {
+            DB::transaction(function () use ($pelaku_usaha) {
                 // Delete related KBLI first
-                Kbli::where('id_perusahaan', $perusahaan->id)->delete();
-                // Then delete the perusahaan
-                $perusahaan->delete();
+                Kbli::where('id_perusahaan', $pelaku_usaha->id)->delete();
+                // Then delete the pelaku_usaha
+                $pelaku_usaha->delete();
             });
 
             return response()->json(['success' => true, 'message' => 'Data berhasil dihapus']);
@@ -266,7 +266,7 @@ class AdminController extends Controller
     public function getYears()
     {
         try {
-            $years = DB::table('perusahaan')
+            $years = DB::table('pelaku_usaha')
                 ->selectRaw('YEAR(tanggal_terbit_oss) as year')
                 ->whereYear('tanggal_terbit_oss', '>=', 2018)
                 ->distinct()
@@ -283,14 +283,14 @@ class AdminController extends Controller
     public function exportExcel(Request $request)
     {
         try {
-            $query = DB::table('perusahaan')
-                ->leftJoin('kbli', 'perusahaan.id', '=', 'kbli.id_perusahaan')
+            $query = DB::table('pelaku_usaha')
+                ->leftJoin('kbli', 'pelaku_usaha.id', '=', 'kbli.id_perusahaan')
                 ->select(
-                    'perusahaan.nama_perusahaan',
-                    'perusahaan.alamat_usaha',
-                    'perusahaan.nib',
-                    'perusahaan.no_telp',
-                    'perusahaan.tanggal_terbit_oss',
+                    'pelaku_usaha.nama_pelaku_usaha',
+                    'pelaku_usaha.alamat_usaha',
+                    'pelaku_usaha.nib',
+                    'pelaku_usaha.no_telp',
+                    'pelaku_usaha.tanggal_terbit_oss',
                     'kbli.judul_kbli',
                 );
 
@@ -298,15 +298,15 @@ class AdminController extends Controller
             if ($request->has('search') && !empty($request->search)) {
                 $search = $request->search;
                 $query->where(function ($q) use ($search) {
-                    $q->where('perusahaan.nama_perusahaan', 'LIKE', "%{$search}%")
-                        ->orWhere('perusahaan.alamat_usaha', 'LIKE', "%{$search}%")
-                        ->orWhere('perusahaan.nib', 'LIKE', "%{$search}%")
-                        ->orWhere('perusahaan.tanggal_terbit_oss', 'LIKE', "%{$search}%")
+                    $q->where('pelaku_usaha.nama_pelaku_usaha', 'LIKE', "%{$search}%")
+                        ->orWhere('pelaku_usaha.alamat_usaha', 'LIKE', "%{$search}%")
+                        ->orWhere('pelaku_usaha.nib', 'LIKE', "%{$search}%")
+                        ->orWhere('pelaku_usaha.tanggal_terbit_oss', 'LIKE', "%{$search}%")
                         ->orWhere('kbli.judul_kbli', 'LIKE', "%{$search}%");
                 });
             }
 
-            $data = $query->orderBy('perusahaan.nama_perusahaan')->get()->toArray();
+            $data = $query->orderBy('pelaku_usaha.nama_pelaku_usaha')->get()->toArray();
 
             return Excel::download(new class($data) implements \Maatwebsite\Excel\Concerns\FromArray, \Maatwebsite\Excel\Concerns\WithHeadings {
                 private $data;
@@ -320,7 +320,7 @@ class AdminController extends Controller
                 {
                     return array_map(function ($item) {
                         return [
-                            $item->nama_perusahaan,
+                            $item->nama_pelaku_usaha,
                             $item->alamat_usaha,
                             $item->nib,
                             $item->no_telp ?: '-',
@@ -333,7 +333,7 @@ class AdminController extends Controller
                 public function headings(): array
                 {
                     return [
-                        'Nama Perusahaan',
+                        'Nama Pelaku Usaha',
                         'Alamat Usaha',
                         'NIB',
                         'No Telepon',
@@ -351,24 +351,24 @@ class AdminController extends Controller
     public function exportPdf(Request $request)
     {
         try {
-            $query = DB::table('perusahaan')
-                ->leftJoin('kbli', 'perusahaan.id', '=', 'kbli.id_perusahaan')
+            $query = DB::table('pelaku_usaha')
+                ->leftJoin('kbli', 'pelaku_usaha.id', '=', 'kbli.id_perusahaan')
                 ->select(
-                    'perusahaan.nama_perusahaan',
-                    'perusahaan.alamat_usaha',
-                    'perusahaan.nib',
-                    'perusahaan.no_telp',
-                    'perusahaan.tanggal_terbit_oss',
+                    'pelaku_usaha.nama_pelaku_usaha',
+                    'pelaku_usaha.alamat_usaha',
+                    'pelaku_usaha.nib',
+                    'pelaku_usaha.no_telp',
+                    'pelaku_usaha.tanggal_terbit_oss',
                     'kbli.judul_kbli',
                 );
             // search
             if ($request->has('search') && !empty($request->search)) {
                 $search = $request->search;
                 $query->where(function ($q) use ($search) {
-                    $q->where('perusahaan.nama_perusahaan', 'LIKE', "%{$search}%")
-                        ->orWhere('perusahaan.alamat_usaha', 'LIKE', "%{$search}%")
-                        ->orWhere('perusahaan.nib', 'LIKE', "%{$search}%")
-                        ->orWhere('perusahaan.tanggal_terbit_oss', 'LIKE', "%{$search}%")
+                    $q->where('pelaku_usaha.nama_pelaku_usaha', 'LIKE', "%{$search}%")
+                        ->orWhere('pelaku_usaha.alamat_usaha', 'LIKE', "%{$search}%")
+                        ->orWhere('pelaku_usaha.nib', 'LIKE', "%{$search}%")
+                        ->orWhere('pelaku_usaha.tanggal_terbit_oss', 'LIKE', "%{$search}%")
                         ->orWhere('kbli.judul_kbli', 'LIKE', "%{$search}%");
                 });
             }
@@ -376,21 +376,21 @@ class AdminController extends Controller
             // filter by years
             if ($request->has('years') && !empty($request->years)) {
                 $years = explode(',', $request->years);
-                $query->whereIn(DB::raw('YEAR(perusahaan.tanggal_terbit_oss)'), $years);
+                $query->whereIn(DB::raw('YEAR(pelaku_usaha.tanggal_terbit_oss)'), $years);
             }
 
             // Sorting
             $allowedSorts = [
-                'perusahaan.nama_perusahaan',
-                'perusahaan.alamat_usaha',
-                'perusahaan.nib',
-                'perusahaan.no_telp',
-                'perusahaan.tanggal_terbit_oss',
+                'pelaku_usaha.nama_pelaku_usaha',
+                'pelaku_usaha.alamat_usaha',
+                'pelaku_usaha.nib',
+                'pelaku_usaha.no_telp',
+                'pelaku_usaha.tanggal_terbit_oss',
                 'kbli.judul_kbli'
             ];
 
             // sort
-            $sortBy = $request->get('sort_by', 'perusahaan.nama_perusahaan');
+            $sortBy = $request->get('sort_by', 'pelaku_usaha.nama_pelaku_usaha');
             $sortDirection = $request->get('sort_direction', 'asc');
 
             if (in_array($sortBy, $allowedSorts) && in_array($sortDirection, ['asc', 'desc'])) {

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Data Perusahaan - Dinas Perindustrian dan Perdagangan Kota Kupang</title>
+    <title>Data Pelaku Usaha - Dinas Perindustrian dan Perdagangan Kota Kupang</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -119,7 +119,7 @@
         <div class="garis-bawah"></div>
     </div>
     <div class="info">
-        <p><strong>Total Data:</strong> {{ count($data) }} Perusahaan</p>
+        <p><strong>Total Data:</strong> {{ count($data) }} Pelaku Usaha</p>
     </div>
 
     @if(count($data) > 0)
@@ -127,7 +127,7 @@
             <thead>
                 <tr>
                     <th style="width: 5%;">No</th>
-                    <th style="width: 25%;">Nama Perusahaan</th>
+                    <th style="width: 25%;">Nama Pelaku Usaha</th>
                     <th style="width: 25%;">Alamat Usaha</th>
                     <th style="width: 10%;">NIB</th>
                     <th style="width: 10%;">Tanggal Terbit OSS</th>
@@ -139,7 +139,7 @@
                 @foreach($data as $index => $item)
                     <tr>
                         <td style="text-align: center;">{{ $index + 1 }}</td>
-                        <td>{{ $item->nama_perusahaan }}</td>
+                        <td>{{ $item->nama_pelaku_usaha }}</td>
                         <td>{{ $item->alamat_usaha }}</td>
                         <td>{{ $item->nib }}</td>
                         <td>{{ $item->tanggal_terbit_oss->format('Y-m-d') }}</td>

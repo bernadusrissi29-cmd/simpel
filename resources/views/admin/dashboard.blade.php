@@ -26,7 +26,7 @@
             @include('partials.navbar')
         </header>
         <div class="p-6 space-y-6">
-            <h1 class="text-2xl text-gray-700 font-bold mb-6">Dashboard Analisis Perusahaan</h1>
+            <h1 class="text-2xl text-gray-700 font-bold mb-6">Dashboard Analisis Pelaku Usaha</h1>
 
             {{-- Statistics Cards --}}
             <div class="bg-white rounded-lg shadow-sm w-full p-6 mb-6">
@@ -36,11 +36,11 @@
             {{-- Charts Row 1 --}}
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="bg-white p-6 rounded-2xl shadow">
-                    <h3 class="text-lg text-gray-700 font-semibold mb-4">Tren Pendaftaran Perusahaan per Tahun</h3>
+                    <h3 class="text-lg text-gray-700 font-semibold mb-4">Tren Pendaftaran Pelaku Usaha per Tahun</h3>
                     <div id="chart-trend"></div>
                 </div>
                 <div class="bg-white p-6 rounded-2xl shadow">
-                    <h3 class="text-lg text-gray-700 font-semibold mb-4">Distribusi Perusahaan per Kategori</h3>
+                    <h3 class="text-lg text-gray-700 font-semibold mb-4">Distribusi Pelaku Usaha per Kategori</h3>
                     <div id="chart-kategori"></div>
                 </div>
             </div>
@@ -70,14 +70,14 @@
 
                 <div class="bg-white p-6 rounded-2xl shadow">
                     <!-- component -->
-                    <h3 class="text-lg text-gray-700 font-semibold mb-4">Top 5 Perusahaan KBLI Terbanyak</h3>
+                    <h3 class="text-lg text-gray-700 font-semibold mb-4">Top 5 Pelaku Usaha KBLI Terbanyak</h3>
                     <div class="block w-full overflow-x-auto">
                         <table class="items-center font-tiktoksans bg-transparent w-full border-collapse ">
                             <thead>
                                 <tr>
                                     <th
                                         class="px-6 bg-gray-50 text-gray-500 align-middle border border-solid border-gray-100 py-3 text-xs uppercase border-l-0 border-r-0 whitespace-nowrap font-semibold text-left">
-                                        Nama Perusahaan
+                                        Nama Pelaku Usaha
                                     </th>
                                     <th
                                         class="px-6 bg-gray-50 text-gray-500 align-middle border border-solid border-gray-100 py-3 text-xs uppercase border-l-0 border-r-0 whitespace-nowrap font-semibold text-left">
@@ -87,15 +87,15 @@
                             </thead>
 
                             <tbody>
-                                @foreach ($perusahaanTop as $perusahaan)
+                                @foreach ($perusahaanTop as $pelaku_usaha)
                                     <tr>
                                         <th
                                             class="border-t-0 px-6 align-middle border-l-0 border-r-0 text-xs whitespace-nowrap p-4 text-left text-gray-700 ">
-                                            {{ $perusahaan->nama_perusahaan }}
+                                            {{ $pelaku_usaha->nama_pelaku_usaha }}
                                         </th>
                                         <td
                                             class="border-t-0 px-6 align-middle text-gray-600 border-l-0 border-r-0 text-xs whitespace-nowrap p-4 ">
-                                            {{ $perusahaan->kblis_count }}
+                                            {{ $pelaku_usaha->kblis_count }}
                                         </td>
                                     </tr>
                                 @endforeach
@@ -108,11 +108,11 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
     <script>
-        // Line Chart - Tren Perusahaan
+        // Line Chart - Tren Pelaku Usaha
         var trendOptions = {
             chart: { type: 'line', height: 300 },
             series: [{
-                name: 'Perusahaan',
+                name: 'Pelaku Usaha',
                 data: @json($trendData)
             }],
             xaxis: {
@@ -160,7 +160,7 @@
         };
         new ApexCharts(document.querySelector("#chart-top-kbli"), topKbliOptions).render();
 
-        // Donut Chart - Perusahaan Berdasarkan Kategori
+        // Donut Chart - Pelaku Usaha Berdasarkan Kategori
         var distribusiOptions = {
             chart: { type: 'donut', height: 300 },
             labels: @json($kategoriLabels),

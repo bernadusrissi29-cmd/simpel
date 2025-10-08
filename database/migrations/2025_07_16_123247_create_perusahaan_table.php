@@ -11,16 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('perusahaan', function (Blueprint $table) {
+        Schema::create('pelaku_usaha', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_perusahaan');
+            $table->string('nama_pelaku_usaha');
             $table->text('alamat_usaha')->nullable();
             $table->string('nib', 20);
             $table->date('tanggal_terbit_oss')->nullable();
             $table->string('no_telp', 50)->nullable();
             $table->timestamps();
 
-            $table->index('nama_perusahaan', 'idx_nama_perusahaan');
+            $table->index('nama_pelaku_usaha', 'idx_nama_perusahaan');
             $table->index('nib', 'idx_nib');
         });
         Schema::create('kbli', function (Blueprint $table) {
@@ -32,13 +32,13 @@ return new class extends Migration
             $table->index('judul_kbli', 'idx_judul_kbli');
         });
 
-        Schema::create('perusahaan_kbli', function (Blueprint $table) {
+        Schema::create('data_usaha', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('perusahaan_id')->constrained('perusahaan')->onDelete('cascade');
+            $table->foreignId('pelaku_usaha_id')->constrained('pelaku_usaha')->onDelete('cascade');
             $table->foreignId('kbli_id')->constrained('kbli')->onDelete('cascade');
             $table->timestamps();
 
-            $table->unique(['perusahaan_id', 'kbli_id']);
+            $table->unique(['pelaku_usaha_id', 'kbli_id']);
         });
     }
 
@@ -47,7 +47,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('perusahaan');
+        Schema::dropIfExists('pelaku_usaha');
         Schema::dropIfExists('kbli');
     }
 };

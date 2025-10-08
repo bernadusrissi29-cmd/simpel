@@ -27,9 +27,9 @@
                         class="menu-item {{ request()->routeIs('admin.kbli.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} px-4 py-2 rounded-md text-sm font-medium transition-all duration-200">
                         KBLI
                     </a>
-                    <a href="{{ route('admin.perusahaan.index') }}"
-                        class="menu-item {{ request()->routeIs('admin.perusahaan.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} px-4 py-2 rounded-md text-sm font-medium transition-all duration-200">
-                        Perusahaan
+                    <a href="{{ route('admin.pelaku-usaha.index') }}"
+                        class="menu-item {{ request()->routeIs('admin.pelaku-usaha.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} px-4 py-2 rounded-md text-sm font-medium transition-all duration-200">
+                        Pelaku Usaha
                     </a>
                 </div>
             </div>
@@ -70,9 +70,9 @@
                 class="mobile-menu-item {{ request()->routeIs('admin.kbli.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">
                 KBLI
             </a>
-            <a href="{{ route('admin.perusahaan.index') }}"
-                class="mobile-menu-item {{ request()->routeIs('admin.perusahaan.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">
-                Perusahaan
+            <a href="{{ route('admin.pelaku-usaha.index') }}"
+                class="mobile-menu-item {{ request()->routeIs('admin.pelaku-usaha.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600' }} block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">
+                Pelaku Usaha
             </a>
         </div>
     </div>

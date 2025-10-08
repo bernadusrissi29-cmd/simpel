@@ -24,7 +24,7 @@
     <div class="container font-tiktoksans mx-auto px-4 py-8">
         <!-- Header -->
         <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
-            <h1 class="text-2xl font-bold text-gray-800 mb-2">Data Perusahaan</h1>
+            <h1 class="text-2xl font-bold text-gray-800 mb-2">Data Pelaku Usaha</h1>
             <p class="text-gray-600">Dinas Perindustrian dan Perdagangan Kota Kupang</p>
         </div>
 
@@ -32,7 +32,7 @@
         {{-- <div class="bg-white rounded-lg shadow-sm w-full p-6 mb-6">
             <div class="grid grid-cols-3 gap-4 w-full">
                 <div class="rounded-lg basis-1/4 bg-white p-4 shadow">
-                    <h3 class="text-sm font-medium text-gray-500">Total Perusahaan</h3>
+                    <h3 class="text-sm font-medium text-gray-500">Total Pelaku Usaha</h3>
                     <p class="text-2xl font-bold text-blue-600">{{ number_format($totalPerusahaan) }}</p>
                 </div>
                 <div class="rounded-lg basis-1/4 bg-white p-4 shadow">
@@ -42,7 +42,7 @@
                     </p>
                 </div>
                 <div class="rounded-lg basis-1/4 bg-white p-4 shadow">
-                    <h3 class="text-sm font-medium text-gray-500">Perusahaan Tahun Ini</h3>
+                    <h3 class="text-sm font-medium text-gray-500">Pelaku Usaha Tahun Ini</h3>
                     <p class="text-2xl font-bold text-indigo-600">{{ $perusahaanTahunIni }}</p>
                 </div>
             </div>
@@ -55,8 +55,15 @@
                 <!-- Search -->
                 <div class="flex-1 min-w-64">
                     <div class="relative">
-                        <input type="text" id="searchInput" placeholder="Cari perusahaan..."
+                        <input type="text" id="searchInput" placeholder="Cari kode kbli, judul kbli..."
                             class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <svg class="w-6 h-6 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                            aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                            viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                                d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+                        </svg>
+
                         <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
                     </div>
                 </div>
@@ -106,8 +113,8 @@
                             </th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                 <button class="flex items-center gap-1 hover:text-gray-700"
-                                    onclick="sortData('perusahaan.nama_perusahaan')">
-                                    <span class="column-header" data-column="nama_perusahaan">Nama Perusahaan</span>
+                                    onclick="sortData('pelaku_usaha.nama_pelaku_usaha')">
+                                    <span class="column-header" data-column="nama_pelaku_usaha">Nama Pelaku Usaha</span>
                                     <i class="fas fa-sort text-gray-400"></i>
                                 </button>
                             </th>
@@ -170,8 +177,8 @@
             <form id="kbliForm" class="overflow-scroll">
                 <div class="space-y-3">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Perusahaan</label>
-                        <select id="perusahaan_id" name="perusahaan_id" required class="slim-select">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Pelaku Usaha</label>
+                        <select id="pelaku_usaha_id" name="pelaku_usaha_id" required class="slim-select">
                         </select>
 
                     </div>
@@ -200,7 +207,7 @@
     <div id="viewModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
         <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-semibold">Detail Perusahaan</h3>
+                <h3 class="text-lg font-semibold">Detail Pelaku Usaha</h3>
                 <button id="closeViewModal" class="text-gray-400 hover:text-gray-600">
                     <i class="fas fa-times"></i>
                 </button>
@@ -222,7 +229,7 @@
     <script>
         // Global variables
         let currentPage = 1;
-        let currentSort = 'perusahaan.nama_perusahaan';
+        let currentSort = 'pelaku_usaha.nama_pelaku_usaha';
         let currentSortDirection = 'asc';
         let currentSearch = '';
         let currentFilter = '';
@@ -300,25 +307,25 @@
             }
         }
 
-        // load perusahaan
+        // load pelaku_usaha
         async function loadPerusahaanOptions() {
             try {
                 const response = await fetch('/admin/kbli/options');
-                if (!response.ok) throw new Error('Gagal mengambil data perusahaan');
+                if (!response.ok) throw new Error('Gagal mengambil data pelaku_usaha');
 
                 const perusahaanList = await response.json();
 
-                const select = document.getElementById('perusahaan_id');
-                select.innerHTML = '<option value="" disabled selected>Pilih perusahaan</option>' +
+                const select = document.getElementById('pelaku_usaha_id');
+                select.innerHTML = '<option value="" disabled selected>Pilih pelaku_usaha</option>' +
                     perusahaanList.map(p => `
-                <option value="${p.id}">${p.nama_perusahaan}</option>
+                <option value="${p.id}">${p.nama_pelaku_usaha}</option>
             `).join('');
 
                 initSlimSelect();
 
             } catch (error) {
-                console.error('Gagal load perusahaan:', error);
-                showNotification('Gagal load perusahaan', 'error');
+                console.error('Gagal load pelaku_usaha:', error);
+                showNotification('Gagal load pelaku_usaha', 'error');
             }
         }
 
@@ -337,8 +344,8 @@
             tbody.innerHTML = data.map((item, index) => `
                                                                                                                                                                                                 <tr class="hover:bg-gray-50 font-opensans">
                                                                                                                                                                                                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${startNumber + index + 1}</td>
-                                                                                                                                                                                                    <td class="px-6 py-4 whitespace-nowrap column-data" data-column="nama_perusahaan">
-                                                                                                                                                                                                        <div class="text-sm font-medium text-gray-900">${item.nama_perusahaan}</div>
+                                                                                                                                                                                                    <td class="px-6 py-4 whitespace-nowrap column-data" data-column="nama_pelaku_usaha">
+                                                                                                                                                                                                        <div class="text-sm font-medium text-gray-900">${item.nama_pelaku_usaha}</div>
                                                                                                                                                                                                     </td>
                                                                                                                                                                                                     <td class="px-6 py-4 column-data" data-column="judul_kbli">
                                                                                                                                                                                                         <div class="text-sm text-gray-900 max-w-xs truncate" title="${item.judul_kbli}">${item.judul_kbli}</div>
@@ -424,7 +431,7 @@
             editingId = null;
             document.getElementById('modalTitle').textContent = 'Tambah Data KBLI';
             document.getElementById('kbliForm').reset();
-            document.getElementById('perusahaan_id').selectedIndex = 0;
+            document.getElementById('pelaku_usaha_id').selectedIndex = 0;
             document.getElementById('formModal').classList.remove('hidden');
         }
 
@@ -438,7 +445,7 @@
                 document.getElementById('modalTitle').textContent = 'Edit Data KBLI';
 
                 // Fill form
-                document.getElementById('perusahaan_id').value = data.perusahaan_id;
+                document.getElementById('pelaku_usaha_id').value = data.pelaku_usaha_id;
                 document.getElementById('judul_kbli').value = data.judul_kbli;
 
                 document.getElementById('formModal').classList.remove('hidden');
@@ -459,8 +466,8 @@
                 content.innerHTML = `
                                                                                                                                                                                                     <div class="space-y-3">
                                                                                                                                                                                                         <div>
-                                                                                                                                                                                                            <label class="block text-sm font-semibold text-gray-800">Nama Perusahaan</label>
-                                                                                                                                                                                                            <p class="text-sm text-gray-700">${data.perusahaan.nama_perusahaan || '-'}</p>
+                                                                                                                                                                                                            <label class="block text-sm font-semibold text-gray-800">Nama Pelaku Usaha</label>
+                                                                                                                                                                                                            <p class="text-sm text-gray-700">${data.pelaku_usaha.nama_pelaku_usaha || '-'}</p>
                                                                                                                                                                                                         </div>
                                                                                                                                                                                                         <div>
                                                                                                                                                                                                             <label class="block text-sm font-semibold text-gray-800">Judul KBLI</label>
